@@ -1,5 +1,7 @@
 # Verbete
 
+*[Read this in English](README.en.md)*
+
 Classifica **projetos de lei por tema**, a partir da ementa, usando a taxonomia
 oficial de 32 temas da Câmara dos Deputados. É o motor de um produto de
 monitoramento regulatório: saber, no dia em que a proposição é apresentada,
