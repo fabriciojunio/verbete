@@ -1,6 +1,6 @@
-# Verbete
+# A primeira versão, de outubro de 2026
 
-*[Read this in English](README.en.md)*
+> Registro histórico. Os números abaixo são da amostra de 4.500 projetos. Os atuais estão no [README](../README.md), e o motivo da troca está na [decisão 1](adr/0001-base-completa.md).
 
 Classifica **projetos de lei por tema**, a partir da ementa, usando a taxonomia
 oficial de 32 temas da Câmara dos Deputados. É o motor de um produto de
@@ -41,7 +41,7 @@ Um modelo que usasse as palavras-chave pareceria **26% melhor** do que vai ser
 no dia em que a proposição chegar sem indexação nenhuma. Esse número não aparece
 sozinho: ele só existe porque alguém perguntou de onde a variável vem.
 
-![o tamanho do vazamento](resultados/figuras/vazamento.png)
+![o tamanho do vazamento](../resultados/figuras/vazamento.png)
 
 ## De quanto o modelo ganha de não ter modelo
 
@@ -107,7 +107,7 @@ posterior. Explicação que não vem do modelo que decidiu é uma segunda opini�
 O padrão é claro e vale como diagnóstico: **o modelo funciona onde há exemplos**,
 e é exatamente isso que o macro-F1 cobra e o micro-F1 esconde.
 
-![F1 por tema](resultados/figuras/por_tema.png)
+![F1 por tema](../resultados/figuras/por_tema.png)
 
 ## As decisões que mudam o número
 

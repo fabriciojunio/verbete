@@ -1,4 +1,4 @@
-"""Experimento 5: treina na base inteira e mede cinco perguntas.
+"""Treina na base inteira e mede cinco perguntas.
 
     ano a ano        o modelo de cada ano, treinado só com o passado dele, se
                      mantém? Um único ano de teste pode ter sido sorte
@@ -13,7 +13,7 @@
                      quanto o F1 sobe?
 
 Uso:
-    python experimentos/05_base_completa.py
+    python experimentos/base_completa.py
 """
 
 from __future__ import annotations
