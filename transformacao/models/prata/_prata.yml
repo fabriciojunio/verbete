@@ -58,3 +58,23 @@ models:
       - name: partido
         description: Sigla na data da assinatura. Mudança de nome é unificada; fusão entre partidos, não.
         data_tests: [not_null]
+
+  - name: prata_votacoes
+    description: Votações nominais do Plenário, com o placar oficial.
+    columns:
+      - name: id_votacao
+        data_tests: [unique, not_null]
+
+  - name: prata_votos_por_partido
+    description: Votos somados por partido em cada votação. Não há dado de pessoa.
+    columns:
+      - name: id_votacao
+        data_tests: [not_null]
+      - name: partido
+        data_tests: [not_null]
+
+  - name: prata_orientacao_do_governo
+    description: Orientação da liderança do governo em cada votação.
+    columns:
+      - name: id_votacao
+        data_tests: [unique, not_null]

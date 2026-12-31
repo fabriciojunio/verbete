@@ -65,3 +65,14 @@ models:
       - name: id_autoria
         data_tests:
           - relationships: {arguments: {to: ref('dim_autoria'), field: id_autoria}}
+
+  - name: fato_voto_partido
+    description: Fato das votações nominais. Uma linha por partido e votação.
+    columns:
+      - name: id_votacao
+        data_tests: [not_null]
+      - name: id_tempo
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_tempo'), field: id_tempo}}
+      - name: coesao
+        description: Índice de Rice, de 0 (rachado ao meio) a 1 (unânime).
