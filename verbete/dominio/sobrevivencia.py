@@ -27,7 +27,7 @@ class Curva:
 
     def em(self, dia: float) -> float:
         """Parte que segue sem o evento no dia pedido."""
-        i = np.searchsorted(self.dias, dia, side="right") - 1
+        i = int(np.searchsorted(self.dias, dia, side="right")) - 1
         return 1.0 if i < 0 else float(self.sobrevivencia[i])
 
     def mediana(self) -> float | None:
@@ -106,7 +106,7 @@ class Incidencia:
     acumulada: np.ndarray
 
     def em(self, dia: float) -> float:
-        i = np.searchsorted(self.dias, dia, side="right") - 1
+        i = int(np.searchsorted(self.dias, dia, side="right")) - 1
         return 0.0 if i < 0 else float(self.acumulada[i])
 
 
