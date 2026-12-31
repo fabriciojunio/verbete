@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Verbete: o que a Câmara propõe, vota e aprova</title>
+  <meta name="description" content="Painel com 41 mil projetos de lei e 3 mil votações nominais da Câmara dos Deputados, de 2019 a 2026.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="placar">
+    <div class="largura">
+      <p class="placar-nome">Verbete</p>
+      <h1>De cada 100 projetos de lei de deputados, <span class="placar-numero" id="destaque">…</span> viram lei em seis anos</h1>
+      <p class="placar-nota" id="destaque-nota"></p>
+      <dl class="placar-totais" id="totais"></dl>
+    </div>
+  </header>
+
+  <nav class="secoes" aria-label="Seções">
+    <div class="largura">
+      <a href="#propostas">Propostas</a>
+      <a href="#tramitacao">Tramitação</a>
+      <a href="#votos">Votos</a>
+      <a href="#modelo">Modelo</a>
+      <a href="#metodo">Método</a>
+    </div>
+  </nav>
+
+  <main id="conteudo" class="largura">
+    <p class="aviso" id="aviso" role="status">Carregando os dados…</p>
+
+    <section id="propostas" hidden>
+      <h2>O que a Câmara propõe</h2>
+      <div class="filtros">
+        <label for="tema">Tema</label>
+        <select id="tema"></select>
+      </div>
+      <figure class="grafico" id="g-volume"></figure>
+      <figure class="grafico" id="g-temas"></figure>
+    </section>
+
+    <section id="tramitacao" hidden>
+      <h2>O que acontece depois</h2>
+      <div class="dupla">
+        <figure class="grafico" id="g-chance"></figure>
+        <figure class="grafico" id="g-coorte"></figure>
+      </div>
+    </section>
+
+    <section id="votos" hidden>
+      <h2>Como os partidos votam</h2>
+      <div class="filtros">
+        <label for="ano-a">Comparar</label>
+        <select id="ano-a"></select>
+        <label for="ano-b">com</label>
+        <select id="ano-b"></select>
+      </div>
+      <div class="dupla">
+        <figure class="grafico" id="g-governo"></figure>
+        <figure class="grafico" id="g-coesao"></figure>
+      </div>
+      <div class="filtros">
+        <label for="partido">Partido</label>
+        <select id="partido"></select>
+      </div>
+      <figure class="grafico" id="g-foco"></figure>
+    </section>
+
+    <section id="modelo" hidden>
+      <h2>O modelo que lê a ementa</h2>
+      <p class="texto">Ele recebe só o texto da proposta e indica os temas. Foi treinado com o passado e medido em um ano que não viu.</p>
+      <figure class="grafico" id="g-base"></figure>
+      <div class="dupla">
+        <figure class="grafico" id="g-anos"></figure>
+        <figure class="grafico" id="g-aprendizado"></figure>
+      </div>
+      <figure class="grafico" id="g-f1"></figure>
+    </section>
+
+    <section id="metodo" hidden>
+      <h2>Como os números foram feitos</h2>
+      <ul class="texto">
+        <li>A fonte são os arquivos anuais dos <a href="https://dadosabertos.camara.leg.br/swagger/api.html?tab=staticfile">Dados Abertos da Câmara dos Deputados</a>. Entram projetos de lei, projetos de lei complementar e propostas de emenda à Constituição.</li>
+        <li>Um projeto com três temas conta um terço em cada um quando a pergunta é sobre a parte de um partido. Assim a soma volta ao total.</li>
+        <li>Na chance de virar lei, projeto arquivado sai da conta de quem ainda pode virar lei. Contar o arquivado como aberto inflaria a taxa.</li>
+        <li>Do Senado, só aparecem os projetos que ele já aprovou e mandou para a Câmara. Por isso a taxa alta não compara o trabalho das duas casas.</li>
+        <li>Nenhum nome de deputado passa da carga bruta. Os votos são somados por partido.</li>
+      </ul>
+      <p class="texto" id="deriva"></p>
+      <p class="texto"><a href="https://github.com/fabriciojunio/verbete">Código, testes e base completa no GitHub</a></p>
+    </section>
+  </main>
+
+  <footer class="largura rodape">Fabrício Júnio. Dados públicos da Câmara dos Deputados, base de <span id="base-de"></span>.</footer>
+  <div id="dica" class="dica" role="status" hidden></div>
+  <script type="module" src="painel.js"></script>
+</body>
+</html>

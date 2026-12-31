@@ -1,8 +1,8 @@
-"""Testes dos candidatos e da preparacao do texto.
+"""Testes dos candidatos e da preparação do texto.
 
-O teste mais importante do arquivo e o do vazamento de anotacao: ele fixa que
-`montar_texto` so inclui as keywords quando alguem pede explicitamente. Se esse
-padrao virar `True` um dia, todo numero do projeto sobe e nada falha.
+O teste mais importante do arquivo é o do vazamento de anotação: ele fixa que
+`montar_texto` só inclui as keywords quando alguém pede explicitamente. Se esse
+padrão virar `True` um dia, todo número do projeto sobe e nada falha.
 """
 
 from __future__ import annotations
@@ -31,13 +31,11 @@ def _registro(ementa: str, temas: list[str], keywords: str = "") -> dict:
     }
 
 
-# ------------------------------------------------------------- normalizacao
+# ------------------------------------------------------------- normalização
 
 
 def test_normalizar_tira_acento_e_pontuacao():
-    assert normalizar("Saúde, Educação e Meio-Ambiente!") == (
-        "saude educacao e meio ambiente"
-    )
+    assert normalizar("Saúde, Educação e Meio-Ambiente!") == ("saude educacao e meio ambiente")
 
 
 def test_normalizar_colapsa_espaco_e_aceita_vazio():
@@ -47,18 +45,18 @@ def test_normalizar_colapsa_espaco_e_aceita_vazio():
 
 
 def test_normalizar_remove_numero():
-    """Numero de lei nao distingue tema e inflaria o vocabulario."""
+    """Número de lei não distingue tema e inflaria o vocabulário."""
     assert "8213" not in normalizar("Altera a Lei nº 8.213, de 1991")
 
 
-# ------------------------------------------- o vazamento de anotacao
+# ------------------------------------------- o vazamento de anotação
 
 
 def test_keywords_ficam_de_fora_por_padrao():
     """A defesa principal do projeto, num teste de uma linha.
 
-    As keywords sao preenchidas pela mesma indexacao humana que atribui o tema.
-    Se o padrao virasse True, todo numero subiria e nada falharia.
+    As keywords são preenchidas pela mesma indexação humana que atribui o tema.
+    Se o padrão virasse True, todo número subiria e nada falharia.
     """
     r = _registro("texto da ementa", ["Saúde"], keywords="saude, hospital, sus")
     assert "hospital" not in montar_texto(r, usar_keywords=False)
@@ -73,16 +71,14 @@ def test_ementa_detalhada_entra_por_padrao_e_pode_sair():
         "temas": [],
     }
     assert "detalhada" in montar_texto(r, usar_keywords=False)
-    assert "detalhada" not in montar_texto(
-        r, usar_keywords=False, usar_ementa_detalhada=False
-    )
+    assert "detalhada" not in montar_texto(r, usar_keywords=False, usar_ementa_detalhada=False)
 
 
 def test_campo_ausente_nao_quebra():
     assert montar_texto({"temas": []}, usar_keywords=True) == ""
 
 
-# --------------------------------------------------------- matriz de rotulos
+# --------------------------------------------------------- matriz de rótulos
 
 
 def test_matriz_marca_os_temas_certos():
@@ -92,7 +88,7 @@ def test_matriz_marca_os_temas_certos():
 
 
 def test_tema_fora_da_taxonomia_e_ignorado_sem_quebrar():
-    """A taxonomia oficial manda. Tema estranho nao vira coluna nova."""
+    """A taxonomia oficial manda. Tema estranho não vira coluna nova."""
     y = matriz_de_rotulos([_registro("a", ["Inventado"])], TEMAS)
     assert not y.any()
 
@@ -125,7 +121,7 @@ def test_sempre_os_frequentes_nao_le_o_texto():
 
 
 def test_k_padrao_vem_da_media_de_temas_por_linha():
-    """Prever mais temas que a media inflaria a revocacao de graca."""
+    """Prever mais temas que a média inflaria a revocação de graça."""
     y = np.zeros((10, 4), dtype=bool)
     y[:, 0] = True
     y[:, 1] = True
@@ -144,7 +140,7 @@ def test_palavra_chave_dispara_quando_o_termo_aparece():
 
 
 def test_palavra_chave_ignora_palavra_vazia_do_nome_do_tema():
-    """'Meio Ambiente e Desenvolvimento Sustentável' nao pode disparar por 'e'."""
+    """'Meio Ambiente e Desenvolvimento Sustentável' não pode disparar por 'e'."""
     m = PorPalavraChave(temas=TEMAS).ajustar([], np.zeros((0, 3), dtype=bool))
     p = m.prever([normalizar("Dispõe sobre a pesca e a caça")])
     assert not p[0, 2]
@@ -154,7 +150,7 @@ def test_palavra_chave_ignora_palavra_vazia_do_nome_do_tema():
 
 
 def _corpo_sintetico(n: int = 400, semente: int = 0):
-    """Corpus em que cada tema tem vocabulario proprio. Resposta conhecida."""
+    """Corpus em que cada tema tem vocabulário próprio. Resposta conhecida."""
     rng = np.random.default_rng(semente)
     vocabulario = {
         0: "hospital medico paciente leito enfermagem",
@@ -180,14 +176,21 @@ def test_tfidf_aprende_vocabulario_que_separa():
 
 
 def test_tfidf_nao_aprende_relacao_que_nao_existe():
-    """Rotulo sorteado sobre vocabulario comum: nao pode haver sinal.
+    """Rótulo sorteado sobre vocabulário comum: não pode haver sinal.
 
-    Com rotulo independente do texto, um F1 alto no proprio treino significaria
+    Com rótulo independente do texto, um F1 alto no próprio treino significaria
     sobreajuste grosseiro, e qualquer resultado do projeto ficaria suspeito.
     """
     rng = np.random.default_rng(7)
     palavras = [
-        "alfa", "bravo", "charlie", "delta", "eco", "foxtrot", "golfo", "hotel",
+        "alfa",
+        "bravo",
+        "charlie",
+        "delta",
+        "eco",
+        "foxtrot",
+        "golfo",
+        "hotel",
     ]
     textos = [" ".join(rng.choice(palavras, 6)) for _ in range(300)]
     y = rng.random((300, 3)) < 0.3
@@ -198,7 +201,7 @@ def test_tfidf_nao_aprende_relacao_que_nao_existe():
 
 
 def test_vocabulario_vazio_da_erro_que_diz_o_que_fazer():
-    """A mensagem da biblioteca nao ajuda; a do dominio diz qual botao mexer."""
+    """A mensagem da biblioteca não ajuda; a do domínio diz qual botão mexer."""
     from verbete.aplicacao.classificador import VocabularioVazio
 
     with pytest.raises(VocabularioVazio, match="min_df"):
@@ -221,7 +224,7 @@ def test_rotulo_com_um_caso_so_nao_vira_modelo():
 
 
 def test_termos_que_pesam_saem_do_proprio_modelo():
-    """A explicacao e o coeficiente, nao uma aproximacao posterior."""
+    """A explicação é o coeficiente, não uma aproximação posterior."""
     textos, y = _corpo_sintetico()
     m = TfidfLinear(min_df=1).ajustar(textos, y)
     d = m.termos_que_pesam(0, quantos=5)

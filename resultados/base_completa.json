@@ -1,0 +1,1412 @@
+{
+  "ano_de_teste": 2025,
+  "divisao": {
+    "treino": 23291,
+    "validacao": 4661,
+    "teste": 6783
+  },
+  "metricas": {
+    "sempre_os_frequentes": {
+      "n": 6783,
+      "rotulos": 32,
+      "micro_f1": 0.2432791776113111,
+      "macro_f1": 0.026805430742715,
+      "micro_precisao": 0.276500073713696,
+      "micro_revocacao": 0.21718487638237507,
+      "acerto_exato": 0.03685684800235884,
+      "ao_menos_um_certo": 0.4531918030370043,
+      "temas_previstos_por_linha": 2.0,
+      "temas_certos_por_linha": 2.546218487394958,
+      "distancia_micro_macro": 0.2164737468685961,
+      "por_rotulo": [
+        {
+          "rotulo": "Direitos Humanos e Minorias",
+          "apoio": 2330,
+          "previstos": 6783,
+          "precisao": 0.3435058233819844,
+          "revocacao": 1.0,
+          "f1": 0.5113574015143202,
+          "vp": 2330,
+          "fp": 4453,
+          "fn": 0
+        },
+        {
+          "rotulo": "Saúde",
+          "apoio": 1421,
+          "previstos": 6783,
+          "precisao": 0.20949432404540763,
+          "revocacao": 1.0,
+          "f1": 0.3464163822525597,
+          "vp": 1421,
+          "fp": 5362,
+          "fn": 0
+        },
+        {
+          "rotulo": "Administração Pública",
+          "apoio": 1188,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 1188
+        },
+        {
+          "rotulo": "Defesa e Segurança",
+          "apoio": 1057,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 1057
+        },
+        {
+          "rotulo": "Direito Penal e Processual Penal",
+          "apoio": 1002,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 1002
+        },
+        {
+          "rotulo": "Trabalho e Emprego",
+          "apoio": 990,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 990
+        },
+        {
+          "rotulo": "Finanças Públicas e Orçamento",
+          "apoio": 974,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 974
+        },
+        {
+          "rotulo": "Indústria, Comércio e Serviços",
+          "apoio": 904,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 904
+        },
+        {
+          "rotulo": "Educação",
+          "apoio": 681,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 681
+        },
+        {
+          "rotulo": "Meio Ambiente e Desenvolvimento Sustentável",
+          "apoio": 650,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 650
+        },
+        {
+          "rotulo": "Direito e Defesa do Consumidor",
+          "apoio": 542,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 542
+        },
+        {
+          "rotulo": "Economia",
+          "apoio": 527,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 527
+        },
+        {
+          "rotulo": "Homenagens e Datas Comemorativas",
+          "apoio": 499,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 499
+        },
+        {
+          "rotulo": "Viação, Transporte e Mobilidade",
+          "apoio": 491,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 491
+        },
+        {
+          "rotulo": "Direito Civil e Processual Civil",
+          "apoio": 473,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 473
+        },
+        {
+          "rotulo": "Previdência e Assistência Social",
+          "apoio": 473,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 473
+        },
+        {
+          "rotulo": "Comunicações",
+          "apoio": 444,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 444
+        },
+        {
+          "rotulo": "Arte, Cultura e Religião",
+          "apoio": 434,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 434
+        },
+        {
+          "rotulo": "Cidades e Desenvolvimento Urbano",
+          "apoio": 429,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 429
+        },
+        {
+          "rotulo": "Direito e Justiça",
+          "apoio": 300,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 300
+        },
+        {
+          "rotulo": "Agricultura, Pecuária, Pesca e Extrativismo",
+          "apoio": 290,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 290
+        },
+        {
+          "rotulo": "Ciência, Tecnologia e Inovação",
+          "apoio": 273,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 273
+        },
+        {
+          "rotulo": "Esporte e Lazer",
+          "apoio": 267,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 267
+        },
+        {
+          "rotulo": "Energia, Recursos Hídricos e Minerais",
+          "apoio": 171,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 171
+        },
+        {
+          "rotulo": "Turismo",
+          "apoio": 115,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 115
+        },
+        {
+          "rotulo": "Relações Internacionais e Comércio Exterior",
+          "apoio": 102,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 102
+        },
+        {
+          "rotulo": "Estrutura Fundiária",
+          "apoio": 79,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 79
+        },
+        {
+          "rotulo": "Política, Partidos e Eleições",
+          "apoio": 70,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 70
+        },
+        {
+          "rotulo": "Direito Constitucional",
+          "apoio": 43,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 43
+        },
+        {
+          "rotulo": "Processo Legislativo e Atuação Parlamentar",
+          "apoio": 41,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 41
+        },
+        {
+          "rotulo": "Ciências Sociais e Humanas",
+          "apoio": 8,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 8
+        },
+        {
+          "rotulo": "Ciências Exatas e da Terra",
+          "apoio": 3,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 3
+        }
+      ],
+      "intervalo": {
+        "micro_f1": {
+          "valor": 0.2432791776113111,
+          "de": 0.23661846716122398,
+          "ate": 0.2500333763453022
+        },
+        "macro_f1": {
+          "valor": 0.026805430742715,
+          "de": 0.026189301039128293,
+          "ate": 0.027644477263995066
+        }
+      }
+    },
+    "por_palavra_chave": {
+      "n": 6783,
+      "rotulos": 32,
+      "micro_f1": 0.29122935779816517,
+      "macro_f1": 0.24863196170307483,
+      "micro_precisao": 0.39763503357049806,
+      "micro_revocacao": 0.22974929071854555,
+      "acerto_exato": 0.034055727554179564,
+      "ao_menos_um_certo": 0.7267391304347826,
+      "temas_previstos_por_linha": 1.4711779448621554,
+      "temas_certos_por_linha": 2.546218487394958,
+      "distancia_micro_macro": 0.042597396095090334,
+      "por_rotulo": [
+        {
+          "rotulo": "Direitos Humanos e Minorias",
+          "apoio": 2330,
+          "previstos": 157,
+          "precisao": 0.6050955414012739,
+          "revocacao": 0.0407725321888412,
+          "f1": 0.07639726578206674,
+          "vp": 95,
+          "fp": 62,
+          "fn": 2235
+        },
+        {
+          "rotulo": "Saúde",
+          "apoio": 1421,
+          "previstos": 600,
+          "precisao": 0.9316666666666666,
+          "revocacao": 0.39338494018296977,
+          "f1": 0.553191489361702,
+          "vp": 559,
+          "fp": 41,
+          "fn": 862
+        },
+        {
+          "rotulo": "Administração Pública",
+          "apoio": 1188,
+          "previstos": 677,
+          "precisao": 0.37813884785819796,
+          "revocacao": 0.21548821548821548,
+          "f1": 0.2745308310991957,
+          "vp": 256,
+          "fp": 421,
+          "fn": 932
+        },
+        {
+          "rotulo": "Defesa e Segurança",
+          "apoio": 1057,
+          "previstos": 483,
+          "precisao": 0.5507246376811594,
+          "revocacao": 0.25165562913907286,
+          "f1": 0.3454545454545455,
+          "vp": 266,
+          "fp": 217,
+          "fn": 791
+        },
+        {
+          "rotulo": "Direito Penal e Processual Penal",
+          "apoio": 1002,
+          "previstos": 933,
+          "precisao": 0.5777063236870311,
+          "revocacao": 0.5379241516966068,
+          "f1": 0.5571059431524548,
+          "vp": 539,
+          "fp": 394,
+          "fn": 463
+        },
+        {
+          "rotulo": "Trabalho e Emprego",
+          "apoio": 990,
+          "previstos": 281,
+          "precisao": 0.800711743772242,
+          "revocacao": 0.22727272727272727,
+          "f1": 0.35405192761605037,
+          "vp": 225,
+          "fp": 56,
+          "fn": 765
+        },
+        {
+          "rotulo": "Finanças Públicas e Orçamento",
+          "apoio": 974,
+          "previstos": 258,
+          "precisao": 0.1821705426356589,
+          "revocacao": 0.048254620123203286,
+          "f1": 0.07629870129870131,
+          "vp": 47,
+          "fp": 211,
+          "fn": 927
+        },
+        {
+          "rotulo": "Indústria, Comércio e Serviços",
+          "apoio": 904,
+          "previstos": 423,
+          "precisao": 0.3735224586288416,
+          "revocacao": 0.1747787610619469,
+          "f1": 0.23813112283345894,
+          "vp": 158,
+          "fp": 265,
+          "fn": 746
+        },
+        {
+          "rotulo": "Educação",
+          "apoio": 681,
+          "previstos": 276,
+          "precisao": 0.855072463768116,
+          "revocacao": 0.3465491923641703,
+          "f1": 0.4932079414838035,
+          "vp": 236,
+          "fp": 40,
+          "fn": 445
+        },
+        {
+          "rotulo": "Meio Ambiente e Desenvolvimento Sustentável",
+          "apoio": 650,
+          "previstos": 483,
+          "precisao": 0.18012422360248448,
+          "revocacao": 0.13384615384615384,
+          "f1": 0.15357458075904679,
+          "vp": 87,
+          "fp": 396,
+          "fn": 563
+        },
+        {
+          "rotulo": "Direito e Defesa do Consumidor",
+          "apoio": 542,
+          "previstos": 579,
+          "precisao": 0.3385146804835924,
+          "revocacao": 0.36162361623616235,
+          "f1": 0.3496877787689563,
+          "vp": 196,
+          "fp": 383,
+          "fn": 346
+        },
+        {
+          "rotulo": "Economia",
+          "apoio": 527,
+          "previstos": 42,
+          "precisao": 0.47619047619047616,
+          "revocacao": 0.03795066413662239,
+          "f1": 0.07029876977152899,
+          "vp": 20,
+          "fp": 22,
+          "fn": 507
+        },
+        {
+          "rotulo": "Homenagens e Datas Comemorativas",
+          "apoio": 499,
+          "previstos": 2,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 2,
+          "fn": 499
+        },
+        {
+          "rotulo": "Viação, Transporte e Mobilidade",
+          "apoio": 491,
+          "previstos": 211,
+          "precisao": 0.7630331753554502,
+          "revocacao": 0.32790224032586557,
+          "f1": 0.4586894586894587,
+          "vp": 161,
+          "fp": 50,
+          "fn": 330
+        },
+        {
+          "rotulo": "Direito Civil e Processual Civil",
+          "apoio": 473,
+          "previstos": 618,
+          "precisao": 0.3187702265372168,
+          "revocacao": 0.4164904862579281,
+          "f1": 0.3611365719523373,
+          "vp": 197,
+          "fp": 421,
+          "fn": 276
+        },
+        {
+          "rotulo": "Previdência e Assistência Social",
+          "apoio": 473,
+          "previstos": 507,
+          "precisao": 0.4418145956607495,
+          "revocacao": 0.47357293868921774,
+          "f1": 0.45714285714285713,
+          "vp": 224,
+          "fp": 283,
+          "fn": 249
+        },
+        {
+          "rotulo": "Comunicações",
+          "apoio": 444,
+          "previstos": 54,
+          "precisao": 0.8333333333333334,
+          "revocacao": 0.10135135135135136,
+          "f1": 0.1807228915662651,
+          "vp": 45,
+          "fp": 9,
+          "fn": 399
+        },
+        {
+          "rotulo": "Arte, Cultura e Religião",
+          "apoio": 434,
+          "previstos": 373,
+          "precisao": 0.5067024128686327,
+          "revocacao": 0.43548387096774194,
+          "f1": 0.4684014869888476,
+          "vp": 189,
+          "fp": 184,
+          "fn": 245
+        },
+        {
+          "rotulo": "Cidades e Desenvolvimento Urbano",
+          "apoio": 429,
+          "previstos": 183,
+          "precisao": 0.24043715846994534,
+          "revocacao": 0.10256410256410256,
+          "f1": 0.14379084967320258,
+          "vp": 44,
+          "fp": 139,
+          "fn": 385
+        },
+        {
+          "rotulo": "Direito e Justiça",
+          "apoio": 300,
+          "previstos": 419,
+          "precisao": 0.11933174224343675,
+          "revocacao": 0.16666666666666666,
+          "f1": 0.1390820584144645,
+          "vp": 50,
+          "fp": 369,
+          "fn": 250
+        },
+        {
+          "rotulo": "Agricultura, Pecuária, Pesca e Extrativismo",
+          "apoio": 290,
+          "previstos": 50,
+          "precisao": 0.94,
+          "revocacao": 0.16206896551724137,
+          "f1": 0.2764705882352941,
+          "vp": 47,
+          "fp": 3,
+          "fn": 243
+        },
+        {
+          "rotulo": "Ciência, Tecnologia e Inovação",
+          "apoio": 273,
+          "previstos": 413,
+          "precisao": 0.15980629539951574,
+          "revocacao": 0.24175824175824176,
+          "f1": 0.19241982507288627,
+          "vp": 66,
+          "fp": 347,
+          "fn": 207
+        },
+        {
+          "rotulo": "Esporte e Lazer",
+          "apoio": 267,
+          "previstos": 44,
+          "precisao": 0.9318181818181818,
+          "revocacao": 0.15355805243445692,
+          "f1": 0.26366559485530544,
+          "vp": 41,
+          "fp": 3,
+          "fn": 226
+        },
+        {
+          "rotulo": "Energia, Recursos Hídricos e Minerais",
+          "apoio": 171,
+          "previstos": 268,
+          "precisao": 0.3246268656716418,
+          "revocacao": 0.5087719298245614,
+          "f1": 0.39635535307517084,
+          "vp": 87,
+          "fp": 181,
+          "fn": 84
+        },
+        {
+          "rotulo": "Turismo",
+          "apoio": 115,
+          "previstos": 39,
+          "precisao": 0.8974358974358975,
+          "revocacao": 0.30434782608695654,
+          "f1": 0.4545454545454546,
+          "vp": 35,
+          "fp": 4,
+          "fn": 80
+        },
+        {
+          "rotulo": "Relações Internacionais e Comércio Exterior",
+          "apoio": 102,
+          "previstos": 115,
+          "precisao": 0.21739130434782608,
+          "revocacao": 0.24509803921568626,
+          "f1": 0.2304147465437788,
+          "vp": 25,
+          "fp": 90,
+          "fn": 77
+        },
+        {
+          "rotulo": "Estrutura Fundiária",
+          "apoio": 79,
+          "previstos": 126,
+          "precisao": 0.09523809523809523,
+          "revocacao": 0.1518987341772152,
+          "f1": 0.11707317073170731,
+          "vp": 12,
+          "fp": 114,
+          "fn": 67
+        },
+        {
+          "rotulo": "Política, Partidos e Eleições",
+          "apoio": 70,
+          "previstos": 467,
+          "precisao": 0.04925053533190578,
+          "revocacao": 0.32857142857142857,
+          "f1": 0.08566108007448789,
+          "vp": 23,
+          "fp": 444,
+          "fn": 47
+        },
+        {
+          "rotulo": "Direito Constitucional",
+          "apoio": 43,
+          "previstos": 389,
+          "precisao": 0.033419023136246784,
+          "revocacao": 0.3023255813953488,
+          "f1": 0.06018518518518518,
+          "vp": 13,
+          "fp": 376,
+          "fn": 30
+        },
+        {
+          "rotulo": "Processo Legislativo e Atuação Parlamentar",
+          "apoio": 41,
+          "previstos": 348,
+          "precisao": 0.07183908045977011,
+          "revocacao": 0.6097560975609756,
+          "f1": 0.12853470437017994,
+          "vp": 25,
+          "fp": 323,
+          "fn": 16
+        },
+        {
+          "rotulo": "Ciências Sociais e Humanas",
+          "apoio": 8,
+          "previstos": 105,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 105,
+          "fn": 8
+        },
+        {
+          "rotulo": "Ciências Exatas e da Terra",
+          "apoio": 3,
+          "previstos": 56,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 56,
+          "fn": 3
+        }
+      ],
+      "intervalo": {
+        "micro_f1": {
+          "valor": 0.2912293577981651,
+          "de": 0.28481076113249565,
+          "ate": 0.2972890511574601
+        },
+        "macro_f1": {
+          "valor": 0.24863196170307483,
+          "de": 0.24053454888434708,
+          "ate": 0.25734823515259797
+        }
+      }
+    },
+    "tfidf_linear": {
+      "n": 6783,
+      "rotulos": 32,
+      "micro_f1": 0.6780936975051328,
+      "macro_f1": 0.5920027849793391,
+      "micro_precisao": 0.7327058823529412,
+      "micro_revocacao": 0.6310578426263679,
+      "acerto_exato": 0.22571133716644554,
+      "ao_menos_um_certo": 0.9684495192307693,
+      "temas_previstos_por_linha": 2.192982456140351,
+      "temas_certos_por_linha": 2.546218487394958,
+      "distancia_micro_macro": 0.0860909125257937,
+      "por_rotulo": [
+        {
+          "rotulo": "Direitos Humanos e Minorias",
+          "apoio": 2330,
+          "previstos": 2077,
+          "precisao": 0.8040442946557534,
+          "revocacao": 0.7167381974248928,
+          "f1": 0.7578851826639438,
+          "vp": 1670,
+          "fp": 407,
+          "fn": 660
+        },
+        {
+          "rotulo": "Saúde",
+          "apoio": 1421,
+          "previstos": 1196,
+          "precisao": 0.8252508361204013,
+          "revocacao": 0.6945812807881774,
+          "f1": 0.7542988154375239,
+          "vp": 987,
+          "fp": 209,
+          "fn": 434
+        },
+        {
+          "rotulo": "Administração Pública",
+          "apoio": 1188,
+          "previstos": 872,
+          "precisao": 0.6571100917431193,
+          "revocacao": 0.4823232323232323,
+          "f1": 0.5563106796116505,
+          "vp": 573,
+          "fp": 299,
+          "fn": 615
+        },
+        {
+          "rotulo": "Defesa e Segurança",
+          "apoio": 1057,
+          "previstos": 1118,
+          "precisao": 0.6359570661896243,
+          "revocacao": 0.6726584673604541,
+          "f1": 0.6537931034482758,
+          "vp": 711,
+          "fp": 407,
+          "fn": 346
+        },
+        {
+          "rotulo": "Direito Penal e Processual Penal",
+          "apoio": 1002,
+          "previstos": 905,
+          "precisao": 0.876243093922652,
+          "revocacao": 0.7914171656686627,
+          "f1": 0.8316727844782381,
+          "vp": 793,
+          "fp": 112,
+          "fn": 209
+        },
+        {
+          "rotulo": "Trabalho e Emprego",
+          "apoio": 990,
+          "previstos": 899,
+          "precisao": 0.7252502780867631,
+          "revocacao": 0.6585858585858586,
+          "f1": 0.6903123345685548,
+          "vp": 652,
+          "fp": 247,
+          "fn": 338
+        },
+        {
+          "rotulo": "Finanças Públicas e Orçamento",
+          "apoio": 974,
+          "previstos": 897,
+          "precisao": 0.7146042363433668,
+          "revocacao": 0.6581108829568788,
+          "f1": 0.6851950828433993,
+          "vp": 641,
+          "fp": 256,
+          "fn": 333
+        },
+        {
+          "rotulo": "Indústria, Comércio e Serviços",
+          "apoio": 904,
+          "previstos": 683,
+          "precisao": 0.6530014641288433,
+          "revocacao": 0.49336283185840707,
+          "f1": 0.5620667926906112,
+          "vp": 446,
+          "fp": 237,
+          "fn": 458
+        },
+        {
+          "rotulo": "Educação",
+          "apoio": 681,
+          "previstos": 529,
+          "precisao": 0.9054820415879017,
+          "revocacao": 0.7033773861967695,
+          "f1": 0.7917355371900827,
+          "vp": 479,
+          "fp": 50,
+          "fn": 202
+        },
+        {
+          "rotulo": "Meio Ambiente e Desenvolvimento Sustentável",
+          "apoio": 650,
+          "previstos": 610,
+          "precisao": 0.7688524590163934,
+          "revocacao": 0.7215384615384616,
+          "f1": 0.7444444444444445,
+          "vp": 469,
+          "fp": 141,
+          "fn": 181
+        },
+        {
+          "rotulo": "Direito e Defesa do Consumidor",
+          "apoio": 542,
+          "previstos": 315,
+          "precisao": 0.8539682539682539,
+          "revocacao": 0.496309963099631,
+          "f1": 0.6277712952158693,
+          "vp": 269,
+          "fp": 46,
+          "fn": 273
+        },
+        {
+          "rotulo": "Economia",
+          "apoio": 527,
+          "previstos": 507,
+          "precisao": 0.5128205128205128,
+          "revocacao": 0.49335863377609107,
+          "f1": 0.5029013539651838,
+          "vp": 260,
+          "fp": 247,
+          "fn": 267
+        },
+        {
+          "rotulo": "Homenagens e Datas Comemorativas",
+          "apoio": 499,
+          "previstos": 456,
+          "precisao": 0.9144736842105263,
+          "revocacao": 0.8356713426853707,
+          "f1": 0.8732984293193717,
+          "vp": 417,
+          "fp": 39,
+          "fn": 82
+        },
+        {
+          "rotulo": "Viação, Transporte e Mobilidade",
+          "apoio": 491,
+          "previstos": 458,
+          "precisao": 0.8602620087336245,
+          "revocacao": 0.8024439918533605,
+          "f1": 0.8303477344573235,
+          "vp": 394,
+          "fp": 64,
+          "fn": 97
+        },
+        {
+          "rotulo": "Direito Civil e Processual Civil",
+          "apoio": 473,
+          "previstos": 423,
+          "precisao": 0.6524822695035462,
+          "revocacao": 0.5835095137420718,
+          "f1": 0.6160714285714286,
+          "vp": 276,
+          "fp": 147,
+          "fn": 197
+        },
+        {
+          "rotulo": "Previdência e Assistência Social",
+          "apoio": 473,
+          "previstos": 335,
+          "precisao": 0.8537313432835821,
+          "revocacao": 0.6046511627906976,
+          "f1": 0.707920792079208,
+          "vp": 286,
+          "fp": 49,
+          "fn": 187
+        },
+        {
+          "rotulo": "Comunicações",
+          "apoio": 444,
+          "previstos": 412,
+          "precisao": 0.6407766990291263,
+          "revocacao": 0.5945945945945946,
+          "f1": 0.6168224299065421,
+          "vp": 264,
+          "fp": 148,
+          "fn": 180
+        },
+        {
+          "rotulo": "Arte, Cultura e Religião",
+          "apoio": 434,
+          "previstos": 301,
+          "precisao": 0.8106312292358804,
+          "revocacao": 0.5622119815668203,
+          "f1": 0.6639455782312925,
+          "vp": 244,
+          "fp": 57,
+          "fn": 190
+        },
+        {
+          "rotulo": "Cidades e Desenvolvimento Urbano",
+          "apoio": 429,
+          "previstos": 373,
+          "precisao": 0.517426273458445,
+          "revocacao": 0.44988344988344986,
+          "f1": 0.48129675810473815,
+          "vp": 193,
+          "fp": 180,
+          "fn": 236
+        },
+        {
+          "rotulo": "Direito e Justiça",
+          "apoio": 300,
+          "previstos": 201,
+          "precisao": 0.43283582089552236,
+          "revocacao": 0.29,
+          "f1": 0.34730538922155685,
+          "vp": 87,
+          "fp": 114,
+          "fn": 213
+        },
+        {
+          "rotulo": "Agricultura, Pecuária, Pesca e Extrativismo",
+          "apoio": 290,
+          "previstos": 171,
+          "precisao": 0.695906432748538,
+          "revocacao": 0.4103448275862069,
+          "f1": 0.5162689804772234,
+          "vp": 119,
+          "fp": 52,
+          "fn": 171
+        },
+        {
+          "rotulo": "Ciência, Tecnologia e Inovação",
+          "apoio": 273,
+          "previstos": 345,
+          "precisao": 0.4579710144927536,
+          "revocacao": 0.5787545787545788,
+          "f1": 0.511326860841424,
+          "vp": 158,
+          "fp": 187,
+          "fn": 115
+        },
+        {
+          "rotulo": "Esporte e Lazer",
+          "apoio": 267,
+          "previstos": 177,
+          "precisao": 0.807909604519774,
+          "revocacao": 0.5355805243445693,
+          "f1": 0.6441441441441441,
+          "vp": 143,
+          "fp": 34,
+          "fn": 124
+        },
+        {
+          "rotulo": "Energia, Recursos Hídricos e Minerais",
+          "apoio": 171,
+          "previstos": 155,
+          "precisao": 0.7677419354838709,
+          "revocacao": 0.695906432748538,
+          "f1": 0.7300613496932515,
+          "vp": 119,
+          "fp": 36,
+          "fn": 52
+        },
+        {
+          "rotulo": "Turismo",
+          "apoio": 115,
+          "previstos": 72,
+          "precisao": 0.9444444444444444,
+          "revocacao": 0.591304347826087,
+          "f1": 0.7272727272727273,
+          "vp": 68,
+          "fp": 4,
+          "fn": 47
+        },
+        {
+          "rotulo": "Relações Internacionais e Comércio Exterior",
+          "apoio": 102,
+          "previstos": 192,
+          "precisao": 0.3125,
+          "revocacao": 0.5882352941176471,
+          "f1": 0.40816326530612246,
+          "vp": 60,
+          "fp": 132,
+          "fn": 42
+        },
+        {
+          "rotulo": "Estrutura Fundiária",
+          "apoio": 79,
+          "previstos": 79,
+          "precisao": 0.5822784810126582,
+          "revocacao": 0.5822784810126582,
+          "f1": 0.5822784810126582,
+          "vp": 46,
+          "fp": 33,
+          "fn": 33
+        },
+        {
+          "rotulo": "Política, Partidos e Eleições",
+          "apoio": 70,
+          "previstos": 58,
+          "precisao": 0.7586206896551724,
+          "revocacao": 0.6285714285714286,
+          "f1": 0.6875,
+          "vp": 44,
+          "fp": 14,
+          "fn": 26
+        },
+        {
+          "rotulo": "Direito Constitucional",
+          "apoio": 43,
+          "previstos": 14,
+          "precisao": 0.5714285714285714,
+          "revocacao": 0.18604651162790697,
+          "f1": 0.2807017543859649,
+          "vp": 8,
+          "fp": 6,
+          "fn": 35
+        },
+        {
+          "rotulo": "Processo Legislativo e Atuação Parlamentar",
+          "apoio": 41,
+          "previstos": 41,
+          "precisao": 0.5609756097560976,
+          "revocacao": 0.5609756097560976,
+          "f1": 0.5609756097560976,
+          "vp": 23,
+          "fp": 18,
+          "fn": 18
+        },
+        {
+          "rotulo": "Ciências Sociais e Humanas",
+          "apoio": 8,
+          "previstos": 4,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 4,
+          "fn": 8
+        },
+        {
+          "rotulo": "Ciências Exatas e da Terra",
+          "apoio": 3,
+          "previstos": 0,
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "vp": 0,
+          "fp": 0,
+          "fn": 3
+        }
+      ],
+      "intervalo": {
+        "micro_f1": {
+          "valor": 0.6780936975051328,
+          "de": 0.6727831972485168,
+          "ate": 0.6838351235830825
+        },
+        "macro_f1": {
+          "valor": 0.5920027849793391,
+          "de": 0.5823115174953335,
+          "ate": 0.6086316585204277
+        }
+      }
+    }
+  },
+  "ganho_sobre_palavra_chave": {
+    "micro_f1": {
+      "valor": 0.3868643397069677,
+      "de": 0.3794128086563993,
+      "ate": 0.39488090271879694
+    },
+    "macro_f1": {
+      "valor": 0.3433708232762643,
+      "de": 0.3326482752029655,
+      "ate": 0.35582579971577194
+    }
+  },
+  "ano_a_ano": [
+    {
+      "ano": 2021,
+      "treino": 5792,
+      "validacao": 4958,
+      "teste": 4173,
+      "micro_f1": {
+        "valor": 0.581,
+        "de": 0.5732,
+        "ate": 0.5891
+      },
+      "macro_f1": {
+        "valor": 0.5039,
+        "de": 0.4888,
+        "ate": 0.5314
+      }
+    },
+    {
+      "ano": 2022,
+      "treino": 10750,
+      "validacao": 4173,
+      "teste": 2654,
+      "micro_f1": {
+        "valor": 0.6563,
+        "de": 0.6457,
+        "ate": 0.6669
+      },
+      "macro_f1": {
+        "valor": 0.5592,
+        "de": 0.539,
+        "ate": 0.5761
+      }
+    },
+    {
+      "ano": 2023,
+      "treino": 14923,
+      "validacao": 2654,
+      "teste": 5714,
+      "micro_f1": {
+        "valor": 0.6649,
+        "de": 0.657,
+        "ate": 0.6719
+      },
+      "macro_f1": {
+        "valor": 0.5641,
+        "de": 0.5525,
+        "ate": 0.591
+      }
+    },
+    {
+      "ano": 2024,
+      "treino": 17577,
+      "validacao": 5714,
+      "teste": 4661,
+      "micro_f1": {
+        "valor": 0.6431,
+        "de": 0.6355,
+        "ate": 0.6509
+      },
+      "macro_f1": {
+        "valor": 0.5446,
+        "de": 0.5339,
+        "ate": 0.5785
+      }
+    },
+    {
+      "ano": 2025,
+      "treino": 23291,
+      "validacao": 4661,
+      "teste": 6783,
+      "micro_f1": {
+        "valor": 0.6781,
+        "de": 0.6728,
+        "ate": 0.6838
+      },
+      "macro_f1": {
+        "valor": 0.592,
+        "de": 0.5823,
+        "ate": 0.6086
+      }
+    },
+    {
+      "ano": 2026,
+      "treino": 27952,
+      "validacao": 6783,
+      "teste": 6287,
+      "micro_f1": {
+        "valor": 0.6848,
+        "de": 0.6791,
+        "ate": 0.6909
+      },
+      "macro_f1": {
+        "valor": 0.5905,
+        "de": 0.5816,
+        "ate": 0.634
+      }
+    }
+  ],
+  "amostra_antiga": {
+    "treino": 7500,
+    "validacao": 1500,
+    "teste": 6783,
+    "ultimo_dia_visto_no_ano_de_validacao": "2024-05-08",
+    "metricas": {
+      "micro_f1": {
+        "valor": 0.6275,
+        "de": 0.6214,
+        "ate": 0.6336
+      },
+      "macro_f1": {
+        "valor": 0.5347,
+        "de": 0.5255,
+        "ate": 0.5502
+      }
+    },
+    "ganho_da_base_completa": {
+      "micro_f1": {
+        "valor": 0.0506,
+        "de": 0.0459,
+        "ate": 0.0549
+      },
+      "macro_f1": {
+        "valor": 0.0573,
+        "de": 0.0492,
+        "ate": 0.0651
+      }
+    }
+  },
+  "curva_de_aprendizado": [
+    {
+      "fracao": 0.05,
+      "treino": 1164,
+      "micro_f1": {
+        "valor": 0.5288,
+        "de": 0.5217,
+        "ate": 0.5358
+      },
+      "macro_f1": {
+        "valor": 0.4185,
+        "de": 0.4087,
+        "ate": 0.431
+      }
+    },
+    {
+      "fracao": 0.1,
+      "treino": 2329,
+      "micro_f1": {
+        "valor": 0.5821,
+        "de": 0.5755,
+        "ate": 0.5888
+      },
+      "macro_f1": {
+        "valor": 0.4691,
+        "de": 0.4592,
+        "ate": 0.483
+      }
+    },
+    {
+      "fracao": 0.25,
+      "treino": 5822,
+      "micro_f1": {
+        "valor": 0.6316,
+        "de": 0.625,
+        "ate": 0.6377
+      },
+      "macro_f1": {
+        "valor": 0.5304,
+        "de": 0.5203,
+        "ate": 0.5459
+      }
+    },
+    {
+      "fracao": 0.5,
+      "treino": 11645,
+      "micro_f1": {
+        "valor": 0.657,
+        "de": 0.6511,
+        "ate": 0.663
+      },
+      "macro_f1": {
+        "valor": 0.5605,
+        "de": 0.5505,
+        "ate": 0.5779
+      }
+    },
+    {
+      "fracao": 1.0,
+      "treino": 23291,
+      "micro_f1": {
+        "valor": 0.6781,
+        "de": 0.6728,
+        "ate": 0.6838
+      },
+      "macro_f1": {
+        "valor": 0.592,
+        "de": 0.5823,
+        "ate": 0.6086
+      }
+    }
+  ],
+  "vazamento_da_indexacao": {
+    "micro_f1": {
+      "valor": 0.0565,
+      "de": 0.0518,
+      "ate": 0.0613
+    },
+    "macro_f1": {
+      "valor": 0.0611,
+      "de": 0.0517,
+      "ate": 0.0703
+    }
+  },
+  "sem_lotes": {
+    "fora": 651,
+    "restam": 6132,
+    "micro_f1": {
+      "valor": 0.6801,
+      "de": 0.6743,
+      "ate": 0.686
+    },
+    "macro_f1": {
+      "valor": 0.5918,
+      "de": 0.5808,
+      "ate": 0.6085
+    },
+    "so_lotes_micro_f1": 0.6595
+  },
+  "abstencao": [
+    {
+      "cobertura": 1.0,
+      "micro_f1": 0.6781
+    },
+    {
+      "cobertura": 0.9,
+      "micro_f1": 0.7012
+    },
+    {
+      "cobertura": 0.8,
+      "micro_f1": 0.7118
+    },
+    {
+      "cobertura": 0.7,
+      "micro_f1": 0.7141
+    },
+    {
+      "cobertura": 0.5,
+      "micro_f1": 0.7284
+    },
+    {
+      "cobertura": 0.3,
+      "micro_f1": 0.7339
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+*
+!requisitos/api.txt
+!pyproject.toml
+!README.md
+!LICENSE
+!verbete
+**/__pycache__

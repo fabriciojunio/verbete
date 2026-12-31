@@ -1,0 +1,22 @@
+{
+  "text": [
+    ["--text", "--bg"],
+    ["--text", "--surface"],
+    ["--text", "--surface-muted"],
+    ["--text-muted", "--bg"],
+    ["--text-muted", "--surface"],
+    ["--text-muted", "--surface-muted"],
+    ["--board-text", "--board"],
+    ["--board-muted", "--board"],
+    ["--board-yes", "--board"],
+    ["--ramp-text-low", "--ramp-0"],
+    ["--ramp-text-low", "--ramp-1"],
+    ["--ramp-text-high", "--ramp-5"]
+  ],
+  "nonText": [
+    ["--focus", "--bg"],
+    ["--focus", "--surface"],
+    ["--series-1", "--surface"],
+    ["--series-3", "--surface"]
+  ]
+}

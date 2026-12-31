@@ -1,24 +1,14 @@
-"""Metricas para classificacao multirrotulo, e a decisao de nao responder.
+"""Métricas para classificação com vários temas por proposição.
 
-**Por que nao basta acuracia.** Com 32 temas e cerca de 1,2 tema por proposicao,
-um modelo que responde "nenhum tema" acerta a maioria das 32 celulas de cada
-linha. Acuracia por celula fica acima de 95% e o modelo e inutil. As metricas
-que valem sao as que olham o rotulo positivo:
+Acurácia não serve aqui. São 32 temas e cerca de 2,5 por proposição, então quem
+responde "nenhum tema" acerta mais de 90% das células e é inútil. Valem as
+métricas que olham o tema marcado:
 
-    micro-F1    agrega acerto e erro de todos os rotulos juntos; e dominada
-                pelos temas frequentes
-    macro-F1    media dos F1 por rotulo; da o mesmo peso a um tema com 900
-                casos e a um com 12, e por isso e a metrica honesta quando o
-                objetivo e cobrir a taxonomia inteira
+    micro-F1    soma acertos e erros de todos os temas; os comuns mandam
+    macro-F1    média do F1 de cada tema; o raro pesa igual ao comum
 
-As duas aparecem sempre juntas. A distancia entre elas **e** o resultado: ela
-mede o quanto o modelo esta funcionando so nos temas comuns.
-
-**A decisao de nao responder.** Num produto de monitoramento regulatorio, errar
-o tema custa mais do que nao opinar: quem recebe a classificacao age sobre ela.
-Por isso o modulo calcula a curva de cobertura contra acerto, que responde
-"quanto de precisao eu ganho ao deixar o modelo calar nos casos em que ele esta
-inseguro, e quanta vazao eu perco".
+As duas aparecem sempre juntas. A distância entre elas mostra o quanto o modelo
+funciona só nos temas comuns.
 """
 
 from __future__ import annotations
@@ -42,11 +32,7 @@ def precisao_revocacao_f1(y: np.ndarray, p: np.ndarray) -> dict:
     vp, fp, fn = contagens(y, p)
     precisao = vp / (vp + fp) if vp + fp else 0.0
     revocacao = vp / (vp + fn) if vp + fn else 0.0
-    f1 = (
-        2 * precisao * revocacao / (precisao + revocacao)
-        if precisao + revocacao
-        else 0.0
-    )
+    f1 = 2 * precisao * revocacao / (precisao + revocacao) if precisao + revocacao else 0.0
     return {
         "precisao": precisao,
         "revocacao": revocacao,
@@ -58,16 +44,16 @@ def precisao_revocacao_f1(y: np.ndarray, p: np.ndarray) -> dict:
 
 
 def micro(y: np.ndarray, p: np.ndarray) -> dict:
-    """Agrega todas as celulas antes de calcular. Dominada pelo tema frequente."""
+    """Soma todas as células antes de calcular. O tema frequente manda."""
     return precisao_revocacao_f1(np.asarray(y).ravel(), np.asarray(p).ravel())
 
 
 def macro(y: np.ndarray, p: np.ndarray) -> dict:
-    """Media por rotulo. Um tema raro pesa o mesmo que um comum.
+    """Média por tema. Um tema raro pesa o mesmo que um comum.
 
-    Rotulo sem nenhum caso positivo no conjunto fica **de fora** da media: F1 de
-    um rotulo que nao aparece nao e zero, e indefinido, e contar como zero
-    puniria o modelo por um rotulo que ele nao teve chance de acertar.
+    Tema sem nenhum caso no conjunto fica fora da média. O F1 dele não é zero, é
+    indefinido, e contar como zero puniria o modelo por algo que ele não teve
+    chance de acertar.
     """
     y = np.asarray(y)
     p = np.asarray(p)
@@ -86,9 +72,7 @@ def macro(y: np.ndarray, p: np.ndarray) -> dict:
     }
 
 
-def por_rotulo(
-    y: np.ndarray, p: np.ndarray, nomes: list[str]
-) -> list[dict]:
+def por_rotulo(y: np.ndarray, p: np.ndarray, nomes: list[str]) -> list[dict]:
     y = np.asarray(y)
     p = np.asarray(p)
     saida = []
@@ -106,21 +90,16 @@ def por_rotulo(
 
 
 def acerto_exato(y: np.ndarray, p: np.ndarray) -> float:
-    """Fracao de linhas em que o conjunto de temas saiu exatamente igual.
-
-    E a metrica mais dura das que fazem sentido, e a mais proxima do que o
-    usuario percebe: ou a classificacao da proposicao esta certa, ou nao esta.
-    """
+    """Fração de proposições com o conjunto de temas exatamente igual."""
     y = np.asarray(y)
     p = np.asarray(p)
     return float((y.astype(bool) == p.astype(bool)).all(axis=1).mean())
 
 
 def ao_menos_um_certo(y: np.ndarray, p: np.ndarray) -> float:
-    """Fracao de linhas em que ao menos um tema previsto esta entre os certos.
+    """Fração com ao menos um tema certo, entre as que receberam algum tema.
 
-    Util porque num produto de monitoramento acertar um dos dois temas ja leva o
-    documento para a mesa certa.
+    Acertar um dos dois temas já leva a proposição para a mesa certa.
     """
     y = _binario(y)
     p = _binario(p)
@@ -151,73 +130,16 @@ def avaliar(y: np.ndarray, p: np.ndarray, nomes: list[str] | None = None) -> dic
     return d
 
 
-# ------------------------------------------------------- decidir nao responder
-
-
-def curva_de_abstencao(
-    y: np.ndarray,
-    escores: np.ndarray,
-    limiar_de_decisao: float,
-    cortes_de_confianca: tuple[float, ...] = (
-        0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8,
-    ),
-) -> list[dict]:
-    """Quanto se ganha de acerto ao deixar o modelo calar quando esta inseguro.
-
-    A confianca de uma linha e o **maior escore** entre os rotulos. Quando ela
-    fica abaixo do corte, a linha vai para revisao humana e nao conta como
-    acerto nem como erro: conta como cobertura perdida.
-
-    Esta e a tabela que decide se o produto serve: um modelo com micro-F1 de
-    0,60 em 100% dos casos pode ser pior, para quem usa, do que o mesmo modelo
-    com 0,80 em 70% dos casos e revisao humana nos 30% restantes.
-    """
-    y = np.asarray(y)
-    escores = np.asarray(escores, dtype=float)
-    confianca = escores.max(axis=1)
-    previsto_total = escores >= limiar_de_decisao
-    linhas = []
-    for corte in cortes_de_confianca:
-        atende = confianca >= corte
-        cobertura = float(atende.mean())
-        if not atende.any():
-            linhas.append(
-                {
-                    "corte_de_confianca": corte,
-                    "cobertura": 0.0,
-                    "n_respondidos": 0,
-                    "micro_f1": float("nan"),
-                    "macro_f1": float("nan"),
-                    "acerto_exato": float("nan"),
-                }
-            )
-            continue
-        yy, pp = y[atende], previsto_total[atende]
-        linhas.append(
-            {
-                "corte_de_confianca": corte,
-                "cobertura": cobertura,
-                "n_respondidos": int(atende.sum()),
-                "micro_f1": micro(yy, pp)["f1"],
-                "macro_f1": macro(yy, pp)["f1"],
-                "acerto_exato": acerto_exato(yy, pp),
-            }
-        )
-    return linhas
-
-
 def melhor_limiar_por_rotulo(
     y: np.ndarray,
     escores: np.ndarray,
     candidatos: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Um limiar por rotulo, escolhido para maximizar o F1 daquele rotulo.
+    """Um limiar por tema, o que dá o maior F1 naquele tema.
 
-    Limiar unico para 32 temas de frequencias muito diferentes e uma escolha
-    ruim disfarcada de simplicidade: o corte que serve para um tema com 900
-    casos nunca dispara para um com 12. O ajuste e feito **na validacao**, nunca
-    no teste, e o vetor de limiares entra no cartao do modelo, porque ele faz
-    parte do modelo e nao da avaliacao.
+    O corte que serve para um tema com 900 casos nunca dispara para um com 12. A
+    escolha é feita na validação, nunca no teste, e os limiares são gravados
+    junto do modelo, porque fazem parte dele.
     """
     y = np.asarray(y)
     escores = np.asarray(escores, dtype=float)

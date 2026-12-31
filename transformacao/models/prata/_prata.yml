@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: prata_entrada
+    description: Visão com a tipagem e o motivo da rejeição. Não usar em análise.
+
+  - name: prata_rejeitadas
+    description: Proposições que não entraram na base, com o motivo.
+    columns:
+      - name: motivo_da_rejeicao
+        data_tests:
+          - accepted_values: {arguments: {values: ["id inválido", "data inválida", "sem ementa"]}}
+
+  - name: prata_proposicoes
+    description: PL, PLP e PEC desde 2019, uma linha por proposição, com tipo certo e texto limpo.
+    columns:
+      - name: id_proposicao
+        description: Identificador da Câmara. É o mesmo do endereço na API.
+        data_tests: [unique, not_null]
+      - name: tipo
+        data_tests:
+          - accepted_values: {arguments: {values: ["PL", "PLP", "PEC"]}}
+      - name: ementa
+        description: Resumo oficial, disponível no minuto da apresentação. É o texto do modelo.
+        data_tests: [not_null]
+      - name: palavras_da_indexacao
+        description: >-
+          Preenchidas pela mesma equipe que atribui o tema, depois da apresentação.
+          Usar como variável é vazamento de rótulo. Só entram na medição do vazamento.
+      - name: apresentada_em
+        data_tests: [not_null]
+      - name: regime
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["urgência", "prioridade", "especial", "ordinário", "não informado"]}
+
+  - name: prata_temas
+    description: Temas oficiais de cada proposição, sem repetição.
+    columns:
+      - name: id_proposicao
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('prata_proposicoes'), field: id_proposicao}}
+      - name: id_tema
+        data_tests: [not_null]
+
+  - name: prata_autorias
+    description: Assinaturas por tipo de autor, partido e estado. Não guarda nome nem identificador.
+    columns:
+      - name: id_proposicao
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('prata_proposicoes'), field: id_proposicao}}
+      - name: tipo_autor
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["deputado", "executivo", "senado", "comissão", "judiciário", "outros"]}
+      - name: partido
+        description: Sigla na data da assinatura. Mudança de nome é unificada; fusão entre partidos, não.
+        data_tests: [not_null]
+
+  - name: prata_votacoes
+    description: Votações nominais do Plenário, com o placar oficial.
+    columns:
+      - name: id_votacao
+        data_tests: [unique, not_null]
+
+  - name: prata_votos_por_partido
+    description: Votos somados por partido em cada votação. Não há dado de pessoa.
+    columns:
+      - name: id_votacao
+        data_tests: [not_null]
+      - name: partido
+        data_tests: [not_null]
+
+  - name: prata_orientacao_do_governo
+    description: Orientação da liderança do governo em cada votação.
+    columns:
+      - name: id_votacao
+        data_tests: [unique, not_null]

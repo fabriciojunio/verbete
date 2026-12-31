@@ -5,7 +5,13 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# O corpus baixado e grande e reproduzivel pelo 01_coletar.py. O que fica
-# versionado e o cartao do dado, que diz qual recorte foi baixado e quando.
-resultados/proposicoes.json
-resultados/*.npy
+# Arquivos brutos da Câmara, base analítica e saídas do dbt: tudo se refaz
+# com `verbete carregar` e `verbete transformar`.
+/dados/
+transformacao/target/
+transformacao/logs/
+transformacao/dbt_packages/
+logs/
+.user.yml
+.coverage
+/modelo/

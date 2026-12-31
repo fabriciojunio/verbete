@@ -1,0 +1,12 @@
+id_situacao,desfecho,encerrada
+1140,virou lei,true
+937,vetada,true
+923,arquivada,true
+950,retirada pelo autor,true
+1120,devolvida ao autor,true
+1222,prejudicada,true
+1230,virou outra proposição,true
+1285,encerrada sem detalhe,true
+926,no Senado,false
+1293,no Senado,false
+925,apensada a outra,false

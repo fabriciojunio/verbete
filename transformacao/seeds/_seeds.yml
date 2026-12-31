@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: partidos
+    description: Siglas que mudaram de nome ou chegam cortadas em oito letras.
+    columns:
+      - name: sigla_origem
+        data_tests: [unique, not_null]
+  - name: situacoes
+    description: Situações que têm desfecho próprio. As demais contam como em tramitação.
+    columns:
+      - name: id_situacao
+        data_tests: [unique, not_null]

@@ -2,177 +2,107 @@
 
 *[Read this in English](README.en.md)*
 
-Classifica **projetos de lei por tema**, a partir da ementa, usando a taxonomia
-oficial de 32 temas da Câmara dos Deputados. É o motor de um produto de
-monitoramento regulatório: saber, no dia em que a proposição é apresentada,
-quais clientes ela afeta.
+O que a Câmara dos Deputados propõe, vota e aprova, em uma base analítica testada, um painel e um modelo que lê a ementa e indica o tema.
 
-**Os números no ar:** [https://fabriciojunio.vercel.app/resultados/verbete](https://fabriciojunio.vercel.app/resultados/verbete) · a curva de abstenção, com cobertura de um lado e F1 do outro, sem precisar rodar nada.
+**[Abrir o painel](https://fabriciojunio.github.io/verbete/)** · dados públicos de 2019 a 2026, base de 30/12/2026
 
+![Painel do Verbete](docs/imagens/painel.png)
+
+## O que os dados mostram
+
+- **De cada 100 projetos de lei de deputados, 2,3 viram lei em seis anos.** Quando quem propõe é o Executivo, são 42.
+- **Projeto assinado por três partidos ou mais vira lei em 11% dos casos;** com um partido só, em 1,7%. É associação, não causa.
+- **O PL votou com o governo em 94% das vezes em 2022 e em 39% em 2023.** O PT fez o caminho inverso, de 29% para 97%.
+- **Dois gabinetes apresentaram 939 das 953 propostas de 17/07/2026.** O pico do ano não foi da Câmara toda.
+- **6 em cada 100 propostas de 2019 a 2023 repetem a ementa de outra, palavra por palavra.** Por isso o modelo é dividido por ano, e não por sorteio.
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  A[Arquivos anuais<br>da Câmara] -->|ETag e SHA-256| B[(bruta)]
+  B -->|dbt| C[(prata)] --> D[(ouro<br>modelo estrela)] --> E[(marts)]
+  E --> F[Painel]
+  D --> G[Treino e avaliação] --> H[Modelo sem pickle] --> I[API]
+  H --> J[Monitoramento]
 ```
-python experimentos/01_coletar.py --anos 2022 2023 2024 --maximo-por-ano 1500
-python experimentos/02_treinar.py --ano-de-teste 2024
-python experimentos/03_abstencao_e_explicacao.py
-python experimentos/04_figuras.py
-python -m pytest testes/ -q          # 41 testes
-```
 
-## Em um parágrafo
-
-4.500 projetos de lei de 2022 a 2024, cada um com os temas que a indexação da
-Câmara atribuiu. 99,9% têm ao menos um tema. O problema é multirrótulo, a
-taxonomia é desigual (o tema mais comum tem 1.207 casos, o mais raro tem 14), e
-a decisão de produto não é "qual o F1" e sim **"com que cobertura eu consigo que
-F1"**, porque classificar errado custa mais do que não opinar.
-
-## O resultado principal: o tamanho do vazamento de anotação
-
-O campo `keywords` da API é preenchido **pela mesma indexação humana que atribui
-o tema**, no mesmo momento. Usá-lo como variável é usar parte do trabalho que
-produziu o rótulo. O projeto treina o mesmo modelo com e sem ele:
-
-| | micro-F1 | macro-F1 |
+| Parte | O que tem | Onde |
 |---|---|---|
-| sem as palavras-chave (**o que existe em produção**) | **0,542** | **0,473** |
-| com as palavras-chave da indexação | 0,682 | 0,596 |
-| diferença | **+0,140** | **+0,123** |
+| Carga | 48 arquivos, 1,1 GB, baixados só quando mudam | [`verbete/adaptadores/arquivos.py`](verbete/adaptadores/arquivos.py) |
+| Transformação | 21 modelos em SQL e 66 testes de dados com dbt e DuckDB | [`transformacao/`](transformacao) |
+| Análises em SQL | sete perguntas com janelas, coortes, pares e conjuntos de agrupamento | [`analises/`](analises) |
+| Estatística | intervalo por reamostragem, sobrevivência com riscos concorrentes, PSI | [`verbete/dominio/`](verbete/dominio) |
+| Modelo | TF-IDF com regressão logística por tema, 32 temas | [`verbete/aplicacao/`](verbete/aplicacao) |
+| API | classificação com motivo, em contêiner sem privilégio | [`verbete/interface/api.py`](verbete/interface/api.py) |
+| Painel | 10 gráficos com tabela, teclado, celular e tema escuro | [`painel/`](painel) |
 
-Um modelo que usasse as palavras-chave pareceria **26% melhor** do que vai ser
-no dia em que a proposição chegar sem indexação nenhuma. Esse número não aparece
-sozinho: ele só existe porque alguém perguntou de onde a variável vem.
+## O modelo
 
-![o tamanho do vazamento](resultados/figuras/vazamento.png)
+Treinado com propostas de 2019 a 2023, com limiares escolhidos em 2024 e medido uma vez em 6.783 propostas de 2025.
 
-## De quanto o modelo ganha de não ter modelo
+| Método | micro-F1 (intervalo de 95%) | macro-F1 |
+|---|---|---|
+| Chutar os temas mais comuns | 0,243 (0,237 a 0,250) | 0,027 |
+| Procurar o nome do tema na ementa | 0,291 (0,285 a 0,297) | 0,249 |
+| **Modelo treinado** | **0,678 (0,673 a 0,684)** | **0,592** |
 
-| modelo | micro-F1 | macro-F1 | acerto exato | ao menos um certo |
-|---|---|---|---|---|
-| sempre os temas mais frequentes | 0,212 | 0,023 | 0,033 | 0,354 |
-| regra por palavra do nome do tema | 0,294 | 0,263 | 0,075 | 0,675 |
-| **TF-IDF com logística por tema** | **0,542** | **0,473** | 0,199 | 0,853 |
+- **Se mantém no tempo:** treinado só com o passado de cada ano, fica entre 0,64 e 0,68 de 2022 a 2026. Em 2021, com menos dado no treino, foi 0,58.
+- **Vazamento medido:** usar as palavras-chave da Câmara daria mais 0,057. Elas são escritas por quem define o tema e não existem quando a proposta chega, então ficam fora.
+- **Saber calar:** respondendo só os 80% em que está mais seguro, o F1 sobe para 0,712.
+- **Não depende de lote:** sem as 651 propostas que chegaram dezenas de uma vez, a nota fica em 0,680.
+- **Onde falha:** Direito Constitucional (0,28) e Direito e Justiça (0,35). Dois temas com menos de 10 casos ficam em zero.
 
-Ganho de **2,56x** sobre não ler o texto e de **1,84x** sobre a regra de
-dicionário. A regra de dicionário não é espantalho: ela é o que alguém monta
-numa tarde, e ela sozinha já acerta um dos temas em dois terços dos casos.
+Limites e uso indicado estão na [ficha do modelo](docs/ficha-do-modelo.md).
 
-**A distância entre micro e macro é o resultado**, não um detalhe: 0,069. Ela
-mede o quanto o modelo funciona apenas nos temas comuns. Reportar só o micro-F1
-esconderia que a taxonomia inteira não está coberta.
+## Como rodar
 
-## Quando o modelo deve calar
+Precisa de Python 3.11 ou mais novo e de 1,5 GB livres.
 
-Num produto de monitoramento, errar o tema manda o documento para a mesa errada
-e isso só é descoberto tarde. A pergunta de produto é a curva de cobertura:
-
-| corte de confiança | cobertura | micro-F1 | macro-F1 |
-|---|---|---|---|
-| 0,358 | 99,9% | 0,542 | 0,473 |
-| 0,636 | 80,0% | 0,604 | 0,534 |
-| 0,835 | 50,0% | 0,653 | 0,591 |
-| 0,972 | 10,0% | 0,694 | 0,610 |
-
-**A resposta honesta é que não dá.** O alvo de 0,70 de micro-F1 não é alcançado
-em cobertura nenhuma: o melhor ponto da curva é 0,694, respondendo 10% dos
-casos. Com este modelo, apertar o corte de confiança não compra qualidade
-suficiente, e o caminho é melhorar o modelo e não o corte.
-
-Ganho máximo ao abster: **+0,152** de micro-F1, custando 90% da vazão.
-
-## A explicação vem do modelo que decide
-
-O classificador é linear de propósito. Num setor regulado alguém vai perguntar
-por que a proposição foi para a mesa de tributário, e com modelo linear a
-resposta são os coeficientes do **próprio** classificador, não uma aproximação
-posterior. Explicação que não vem do modelo que decidiu é uma segunda opinião.
-
-**Onde ele acerta, e o que pesa:**
-
-| tema | F1 | casos | termos de maior peso |
-|---|---|---|---|
-| Homenagens e Datas Comemorativas | 0,85 | 93 | dia, nacional, denomina, declara |
-| Viação, Transporte e Mobilidade | 0,83 | 135 | transporte, trânsito, veículos, passageiros |
-| Direito Penal e Processual Penal | 0,77 | 206 | penal, crimes, decreto, crime |
-| Educação | 0,76 | 136 | educação, ensino, escolas, escolar |
-| Saúde | 0,70 | 255 | saúde, medicamentos, doenças, tratamento |
-
-**Onde ele erra, e por quê:**
-
-| tema | F1 | casos | leitura |
-|---|---|---|---|
-| Direito Constitucional | 0,01 | 7 | sete casos no teste: não há o que aprender |
-| Relações Internacionais | 0,17 | 12 | idem, e os termos que ele pegou são genéricos |
-| Direito e Justiça | 0,25 | 46 | tema guarda-chuva, sobrepõe com quase todos |
-| Esporte e Lazer | 0,26 | 36 | os termos estão certos (atletas, futebol), falta volume |
-
-O padrão é claro e vale como diagnóstico: **o modelo funciona onde há exemplos**,
-e é exatamente isso que o macro-F1 cobra e o micro-F1 esconde.
-
-![F1 por tema](resultados/figuras/por_tema.png)
-
-## As decisões que mudam o número
-
-- **divisão temporal, não aleatória.** Proposição sobre o mesmo assunto reaparece
-  a cada legislatura com ementa quase igual. Com divisão aleatória, a quase-cópia
-  de 2023 cai no treino e a outra no teste, e o modelo parece entender texto
-  quando está reconhecendo texto que já viu. Treino em 2022 e 2023, teste em
-  2024, que é também o uso real: treinar no passado e rodar no que chega amanhã;
-- **um limiar por tema, ajustado na validação.** Limiar único para 32 temas de
-  frequências muito diferentes é simplicidade falsa: o corte que serve para um
-  tema com 900 casos nunca dispara para um com 12;
-- **`class_weight="balanced"`.** Sem ele os temas raros nunca disparam, o
-  macro-F1 desaba e o micro-F1 continua bonito;
-- **rótulo sem casos no conjunto fica fora da média macro.** F1 de um rótulo que
-  não aparece é indefinido, não zero, e contá-lo como zero puniria o modelo por
-  um rótulo que ele não teve chance de acertar;
-- **acentos removidos na normalização.** Decisão com custo: "público" e "publico"
-  viram a mesma coisa, o que ajuda, mas também colide palavras diferentes. Vale
-  aqui porque a ementa é escrita por muitas mãos e a acentuação varia, e um termo
-  escrito dos dois jeitos viraria dois termos com metade da frequência cada.
-
-## Por que não um transformador
-
-Ele provavelmente ganharia. Não está aqui porque o projeto não teria como medir o
-ganho de forma honesta sem GPU e sem tempo de ajuste, e um número de um modelo
-mal ajustado é pior que nenhum número. O limite está declarado em vez de
-disfarçado, e o caminho está aberto: a interface dos candidatos é a mesma, e
-acrescentar um quarto modelo não muda nada no resto do projeto.
-
-## O que este projeto não é
-
-- **não é um produto pronto.** Com micro-F1 de 0,542 ele serve para priorizar uma
-  fila de leitura humana, não para substituí-la;
-- **não vale para outra taxonomia.** Os 32 temas são os da Câmara, e a lista veio
-  da API, não foi inventada aqui;
-- **não lê o inteiro teor.** A API traz o link do PDF, e usá-lo mudaria o
-  problema: mais texto, mais custo e provavelmente mais F1. O recorte está na
-  ementa de propósito, porque é o que existe no minuto em que a proposição é
-  apresentada.
-
-## Estrutura
-
-```
-verbete/dominio/      avaliacao (multirrotulo, abstencao, limiar por rotulo)
-verbete/aplicacao/    classificador (os tres candidatos e a normalizacao)
-verbete/adaptadores/  camara (API de dados abertos, com paginacao e falhas)
-experimentos/         01 coletar, 02 treinar, 03 abstencao, 04 figuras
-testes/               41 testes
+```bash
+pip install --require-hashes -r requisitos/dev.txt && pip install --no-deps -e .
+verbete carregar        # baixa os arquivos da Câmara
+verbete transformar     # monta a base e roda os testes de dados
+verbete treinar         # treina, mede e guarda o modelo
+verbete classificar "Institui o piso salarial dos profissionais de enfermagem"
 ```
 
-Nenhum teste chama a API. O que se verifica é a lógica de métrica e de modelo,
-com corpus sintético de resposta conhecida, porque teste que depende de serviço
-externo quebra a integração contínua por motivo que não tem a ver com o código.
+Para ver sem baixar nada, use a amostra que vem no repositório: `verbete transformar --bronze testes/dados/bronze`.
 
-## Fonte
+A API sobe com `verbete servir` ou `docker compose up`:
 
-Dados abertos da Câmara dos Deputados,
-`https://dadosabertos.camara.leg.br/api/v2`. Sem chave, sem cadastro. A
-taxonomia de temas vem de `/referencias/proposicoes/codTema`, e o recorte
-baixado está em `resultados/cartao_do_dado.json` com data e contagem.
+```bash
+curl -s localhost:8000/v1/classificar -H 'content-type: application/json' \
+  -d '{"ementas": ["Obriga hospitais a informar a fila de cirurgias"]}'
+```
 
-## Referências conferidas
+## Testes
 
-- Tsoumakas, G.; Katakis, I. (2007). *Multi-label classification: an overview*
-- Benjamini, Y.; Hochberg, Y. (1995). *Controlling the false discovery rate*
-- Peduzzi, P. et al. (1996). *A simulation study of the number of events per
-  variable in logistic regression analysis*
-- Câmara dos Deputados, Tabela de Temas das Proposições
+```bash
+pytest testes --cov          # 195 testes, 97% de cobertura
+(cd painel && node --test)   # funções dos gráficos e contraste
+bash testes/pentest.sh http://127.0.0.1:8000
+```
+
+Um dos testes monta a base de verdade com uma amostra real e segue até a resposta da API. O pentest ataca o servidor em execução e já achou uma falha que os testes em memória não viam: está no [relatório de segurança](docs/seguranca.md).
+
+## Documentação
+
+- [Dicionário de dados](docs/dicionario-de-dados.md), com os campos que costumam ser lidos errado
+- [Decisões de arquitetura](docs/adr), com o custo de cada uma
+- [Ficha do modelo](docs/ficha-do-modelo.md) e [relatório de segurança](docs/seguranca.md)
+- [Design do painel](DESIGN.md) e [histórico de versões](CHANGELOG.md)
+- [A primeira versão](https://github.com/fabriciojunio/verbete/tree/v0.1.0), com 4.500 projetos
+
+## Limitações
+
+- O modelo lê só a ementa, não o texto completo da proposta.
+- Projeto apensado conta como encerrado, mesmo que o projeto principal vire lei.
+- Situação não informada pela Câmara (7% da base) fica fora da chance de virar lei.
+- O painel é atualizado à mão. A carga semanal só confere se a origem mudou.
+
+## Autor
+
+Fabrício Júnio · [GitHub](https://github.com/fabriciojunio) · [LinkedIn](https://www.linkedin.com/in/fabricio-junio-dias)
+
+Dados da Câmara dos Deputados, de uso livre com citação da fonte. Código sob licença [MIT](LICENSE).

@@ -1,23 +1,14 @@
-"""Os candidatos a classificador, e o que cada um existe para provar.
+"""O classificador e as duas regras simples com que ele é comparado.
 
-A ordem importa, e ela e a mesma de sempre: **primeiro o que alguem faria sem
-modelo**, depois o modelo, e a conta de quanto o segundo ganha do primeiro.
+    sempre os frequentes   dá os temas mais comuns a toda proposição, sem ler o
+                           texto. É o piso
+    por palavra-chave      procura o nome do tema na ementa. É o que uma pessoa
+                           monta em uma tarde
+    TF-IDF linear          palavras e pares de palavras, com uma regressão
+                           logística por tema
 
-    sempre_os_frequentes   prevê os k temas mais comuns para toda proposicao.
-                           Nao le o texto. E o piso, e e surpreendente quantas
-                           vezes ele ganha de modelo mal avaliado
-    por_palavra_chave      regra de dicionario: termo do nome do tema aparece na
-                           ementa, entao o tema entra. E o que uma pessoa monta
-                           numa tarde, e e a alternativa honesta ao modelo
-    tfidf_linear           TF-IDF com n-gramas de palavra, mais uma logistica
-                           por tema. Linear de proposito: o coeficiente **e** a
-                           explicacao, e num produto regulado explicar vale mais
-                           que meio ponto de F1
-
-**Por que nao um transformador.** Ele provavelmente ganharia. Nao esta aqui
-porque o projeto nao teria como medir o ganho de forma honesta sem GPU e sem
-tempo de ajuste, e um numero de um modelo mal ajustado seria pior que nenhum
-numero. O limite esta declarado no README em vez de disfarcado.
+O modelo é linear de propósito: o coeficiente é a explicação. Quem recebe a
+classificação pode ver quais palavras pesaram.
 """
 
 from __future__ import annotations
@@ -25,32 +16,94 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
-# As palavras que aparecem em quase toda ementa e nao distinguem tema nenhum.
-# A lista e curta de proposito: lista grande de palavras vazias costuma remover
-# termo que importa ("nao", "sem") e o TF-IDF ja cuida do resto pelo peso.
+# Palavras que aparecem em quase toda ementa e não distinguem tema. A lista é
+# curta porque o TF-IDF já reduz o peso das outras.
 VAZIAS = frozenset(
-    ["a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "por", "para", "com", "sem", "sobre", "ao", "aos", "à", "às", "e", "ou", "que", "se", "como", "ser", "sao", "e'", "sua", "seu", "suas", "seus", "este", "esta", "estes", "estas", "esse", "essa", "isso", "aquele", "aquela", "pelo", "pela", "pelos", "pelas", "lei", "art", "artigo", "n", "numero", "dispoe", "dispõe", "altera", "acrescenta", "da", "da"]
+    [
+        "a",
+        "o",
+        "as",
+        "os",
+        "um",
+        "uma",
+        "uns",
+        "umas",
+        "de",
+        "do",
+        "da",
+        "dos",
+        "das",
+        "em",
+        "no",
+        "na",
+        "nos",
+        "nas",
+        "por",
+        "para",
+        "com",
+        "sem",
+        "sobre",
+        "ao",
+        "aos",
+        "à",
+        "às",
+        "e",
+        "ou",
+        "que",
+        "se",
+        "como",
+        "ser",
+        "sao",
+        "e'",
+        "sua",
+        "seu",
+        "suas",
+        "seus",
+        "este",
+        "esta",
+        "estes",
+        "estas",
+        "esse",
+        "essa",
+        "isso",
+        "aquele",
+        "aquela",
+        "pelo",
+        "pela",
+        "pelos",
+        "pelas",
+        "lei",
+        "art",
+        "artigo",
+        "n",
+        "numero",
+        "dispoe",
+        "dispõe",
+        "altera",
+        "acrescenta",
+        "da",
+        "da",
+    ]
 )
 
 
 class VocabularioVazio(ValueError):
     """Nenhum termo sobreviveu ao vetorizador.
 
-    Tipo proprio porque a causa e sempre de configuracao, nunca de dado
-    corrompido, e quem le o erro precisa saber qual botao mexer.
+    Tem tipo próprio porque a causa é sempre de configuração, nunca de dado
+    corrompido, e quem lê o erro precisa saber o que mexer.
     """
 
 
 def normalizar(texto: str) -> str:
-    """Minusculas, sem acento, so letras e espaco.
+    """Minúsculas, sem acento, só letras e espaço.
 
-    Tirar acento e decisao com custo: "publico" e "público" viram a mesma
-    coisa, o que ajuda, mas tambem colide palavras diferentes. Vale neste caso
-    porque a ementa e escrita por muitas mãos e a acentuacao varia, e um termo
-    escrito dos dois jeitos viraria dois termos com metade da frequencia cada.
+    A ementa é escrita por muitas mãos e a acentuação varia. Sem isso, "público" e
+    "publico" seriam dois termos, cada um com metade da frequência.
     """
     if not texto:
         return ""
@@ -60,14 +113,11 @@ def normalizar(texto: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def montar_texto(
-    registro: dict, usar_keywords: bool, usar_ementa_detalhada: bool = True
-) -> str:
-    """O texto que entra no modelo, com a origem de cada pedaco declarada.
+def montar_texto(registro: dict, usar_keywords: bool, usar_ementa_detalhada: bool = True) -> str:
+    """O texto que entra no modelo.
 
-    `keywords` fica atras de uma chave porque e **vazamento de anotacao**: ela e
-    preenchida pela mesma indexacao que atribui o tema. O projeto mede com e sem,
-    e a diferenca entre os dois numeros e exatamente o tamanho do vazamento.
+    `keywords` só entra a pedido, porque é vazamento: quem escreve essas palavras
+    é a mesma pessoa que define o tema. O projeto mede com e sem elas.
     """
     partes = [registro.get("ementa") or ""]
     if usar_ementa_detalhada:
@@ -77,9 +127,7 @@ def montar_texto(
     return normalizar(" ".join(partes))
 
 
-def matriz_de_rotulos(
-    registros: list[dict], temas: list[str]
-) -> np.ndarray:
+def matriz_de_rotulos(registros: list[dict], temas: list[str]) -> np.ndarray:
     indice = {t: j for j, t in enumerate(temas)}
     y = np.zeros((len(registros), len(temas)), dtype=bool)
     for i, r in enumerate(registros):
@@ -90,16 +138,12 @@ def matriz_de_rotulos(
     return y
 
 
-# --------------------------------------------------------------- os candidatos
-
-
 @dataclass
 class SempreOsFrequentes:
-    """Prevê os k temas mais comuns do treino, sem olhar o texto.
+    """Dá os temas mais comuns do treino, sem olhar o texto.
 
-    `k` sai da media de temas por proposicao no treino, arredondada: prever mais
-    temas do que a media infla a revocacao de graca, e o piso tem de ser um piso
-    honesto, nao um espantalho.
+    `k` vem da média de temas por proposição. Prever mais do que isso aumentaria a
+    revocação de graça.
     """
 
     k: int | None = None
@@ -124,12 +168,7 @@ class SempreOsFrequentes:
 
 @dataclass
 class PorPalavraChave:
-    """Regra de dicionario: o nome do tema aparece na ementa, o tema entra.
-
-    E a alternativa que nao precisa de aprendizado nenhum, e ela existe para
-    responder a pergunta que ninguem faz antes de treinar: sera que basta
-    procurar a palavra?
-    """
+    """Se o nome do tema aparece na ementa, o tema entra. Não aprende nada."""
 
     temas: list[str] = field(default_factory=list)
     termos: list[list[str]] = field(default_factory=list, init=False)
@@ -137,9 +176,7 @@ class PorPalavraChave:
     def ajustar(self, textos: list[str], y: np.ndarray) -> PorPalavraChave:
         self.termos = []
         for t in self.temas:
-            palavras = [
-                p for p in normalizar(t).split() if p not in VAZIAS and len(p) > 3
-            ]
+            palavras = [p for p in normalizar(t).split() if p not in VAZIAS and len(p) > 3]
             self.termos.append(palavras)
         return self
 
@@ -157,23 +194,17 @@ class PorPalavraChave:
 
 @dataclass
 class TfidfLinear:
-    """TF-IDF mais uma logistica por tema, uma contra o resto.
+    """TF-IDF com uma regressão logística por tema, cada um contra o resto.
 
-    Linear de proposito. Num produto de monitoramento regulatorio alguem vai
-    perguntar por que a proposicao foi para a mesa de tributario, e com modelo
-    linear a resposta e a lista de termos que mais pesaram, extraida do proprio
-    modelo e nao de uma aproximacao posterior.
-
-    `class_weight="balanced"` nao e detalhe: com 32 temas e distribuicao muito
-    desigual, sem ele os temas raros nunca disparam e o macro-F1 desaba enquanto
-    o micro-F1 continua bonito.
+    `class_weight="balanced"` é necessário: sem ele os temas raros nunca disparam
+    e o macro-F1 desaba, enquanto o micro-F1 continua bonito.
     """
 
     min_df: int = 3
     max_features: int = 60_000
     ngramas: tuple[int, int] = (1, 2)
     regularizacao: float = 1.0
-    vetorizador: object | None = field(default=None, init=False)
+    vetorizador: Any = field(default=None, init=False)
     modelos: list = field(default_factory=list, init=False)
     n_rotulos: int = field(default=0, init=False)
 
@@ -193,21 +224,18 @@ class TfidfLinear:
         try:
             x = self.vetorizador.fit_transform(textos)
         except ValueError as exc:
-            # a mensagem da biblioteca ("empty vocabulary") nao diz o que fazer.
-            # As causas reais sao duas e as duas tem conserto: min_df alto demais
-            # para o tamanho do corpus, ou texto que virou vazio na normalizacao
+            # A mensagem da biblioteca ("empty vocabulary") não diz o que fazer.
             raise VocabularioVazio(
                 f"nenhum termo sobreviveu ao vetorizador em {len(textos)} "
-                f"documentos com min_df={self.min_df}. Ou o corpus e pequeno "
-                f"demais para esse min_df, ou a normalizacao esvaziou o texto"
+                f"documentos com min_df={self.min_df}. Ou o corpus é pequeno "
+                f"demais para esse min_df, ou a normalização esvaziou o texto"
             ) from exc
         self.modelos = []
         for j in range(self.n_rotulos):
             alvo = y[:, j].astype(int)
             if alvo.sum() < 2 or alvo.sum() == len(alvo):
-                # rotulo sem casos suficientes: guarda None e devolve escore
-                # zero. Treinar com um exemplo so produziria um modelo que
-                # dispara em qualquer coisa parecida com aquele exemplo
+                # Com um exemplo só, o modelo dispararia em qualquer coisa
+                # parecida com ele. Melhor ficar com escore zero.
                 self.modelos.append(None)
                 continue
             self.modelos.append(
@@ -229,16 +257,13 @@ class TfidfLinear:
                 s[:, j] = m.predict_proba(x)[:, 1]
         return s
 
-    def prever(
-        self, textos: list[str], limiares: np.ndarray | float = 0.5
-    ) -> np.ndarray:
+    def prever(self, textos: list[str], limiares: np.ndarray | float = 0.5) -> np.ndarray:
         return self.escores(textos) >= limiares
 
     def termos_que_pesam(self, rotulo: int, quantos: int = 12) -> dict:
-        """Os termos de maior e menor peso para um tema. A explicacao do modelo.
+        """Os termos de maior e menor peso para um tema.
 
-        Nao e aproximacao posterior nem atribuicao por perturbacao: sao os
-        coeficientes do proprio classificador que decide.
+        São os coeficientes do próprio classificador, e não uma aproximação.
         """
         m = self.modelos[rotulo] if rotulo < len(self.modelos) else None
         if m is None or self.vetorizador is None:
@@ -248,11 +273,7 @@ class TfidfLinear:
         ordem = np.argsort(coef)
         return {
             "a_favor": [
-                {"termo": str(nomes[i]), "peso": float(coef[i])}
-                for i in ordem[::-1][:quantos]
+                {"termo": str(nomes[i]), "peso": float(coef[i])} for i in ordem[::-1][:quantos]
             ],
-            "contra": [
-                {"termo": str(nomes[i]), "peso": float(coef[i])}
-                for i in ordem[:quantos]
-            ],
+            "contra": [{"termo": str(nomes[i]), "peso": float(coef[i])} for i in ordem[:quantos]],
         }
