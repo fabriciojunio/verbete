@@ -1,0 +1,9 @@
+{
+  "name": "verbete-painel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "contraste": "node scripts/verificar-contraste.mjs tokens.css contraste.json"
+  }
+}
