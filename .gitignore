@@ -17,3 +17,4 @@ transformacao/target/
 transformacao/logs/
 transformacao/dbt_packages/
 logs/
+.user.yml
