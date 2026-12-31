@@ -29,6 +29,24 @@ class Base:
     def temas(self) -> list[str]:
         return self.consultar("select tema from ouro.dim_tema order by tema")["tema"].tolist()
 
+    def ids_em_lote(self, minimo: int = 50) -> set[int]:
+        """Propostas de dias em que o mesmo partido e estado assinou `minimo` ou mais.
+
+        Lote costuma vir de um gabinete só, com textos parecidos. Serve para medir
+        se a nota do modelo depende deles.
+        """
+        tabela = self.consultar(
+            """
+            select p.id_proposicao
+            from prata.prata_proposicoes as p
+            join prata.prata_autorias as a using (id_proposicao)
+            where a.ordem = 1 and a.tipo_autor = 'deputado'
+            qualify count(*) over (partition by p.apresentada_em::date, a.partido, a.uf) >= ?
+            """,
+            [minimo],
+        )
+        return set(tabela["id_proposicao"].tolist())
+
     def corpus(self, anos: Sequence[int]) -> list[dict]:
         """Proposições com tema, na ordem em que foram apresentadas."""
         tabela = self.consultar(
