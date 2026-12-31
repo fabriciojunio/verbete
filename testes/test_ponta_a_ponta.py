@@ -11,6 +11,7 @@ from verbete.interface import linha_de_comando as cli
 from verbete.interface.api import app_do_ambiente
 
 AMOSTRA = Path(__file__).parent / "dados" / "bronze"
+ANALISES = Path(__file__).parents[1] / "analises"
 
 
 @pytest.fixture(scope="module")
@@ -67,3 +68,12 @@ def test_treina_e_responde_pela_api(pasta, monkeypatch):
     )
     assert r.status_code == 200
     assert r.json()["versao_do_modelo"].endswith("+2024")
+
+
+@pytest.mark.parametrize("arquivo", sorted(ANALISES.glob("*.sql")), ids=lambda a: a.stem)
+def test_analise_em_sql_roda_e_explica_a_pergunta(pasta, arquivo):
+    texto = arquivo.read_text("utf-8")
+    assert texto.startswith("-- Pergunta:")
+    with duckdb.connect(str(pasta / "b.duckdb"), read_only=True) as c:
+        colunas = [d[0] for d in c.execute(texto).description]
+    assert len(colunas) >= 4
