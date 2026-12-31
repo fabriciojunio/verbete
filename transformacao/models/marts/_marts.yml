@@ -28,3 +28,14 @@ models:
         data_tests: [not_null]
       - name: coesao_media
         data_tests: [not_null]
+
+  - name: mart_tempo_de_tramitacao
+    description: Dias acompanhados e resultado de cada projeto, pronto para análise de tempo.
+    columns:
+      - name: id_proposicao
+        data_tests: [unique, not_null]
+      - name: dias
+        data_tests: [not_null]
+      - name: resultado
+        data_tests:
+          - accepted_values: {arguments: {values: ["virou lei", "outro fim", "aberto", "perdido de vista"]}}
