@@ -1368,6 +1368,21 @@
       "ate": 0.0703
     }
   },
+  "sem_lotes": {
+    "fora": 651,
+    "restam": 6132,
+    "micro_f1": {
+      "valor": 0.6801,
+      "de": 0.6743,
+      "ate": 0.686
+    },
+    "macro_f1": {
+      "valor": 0.5918,
+      "de": 0.5808,
+      "ate": 0.6085
+    },
+    "so_lotes_micro_f1": 0.6595
+  },
   "abstencao": [
     {
       "cobertura": 1.0,
