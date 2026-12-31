@@ -28,7 +28,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 BASE = "https://dadosabertos.camara.leg.br/arquivos"
-CONJUNTOS = ("proposicoes", "proposicoesTemas", "proposicoesAutores")
+CONJUNTOS = (
+    "proposicoes",
+    "proposicoesTemas",
+    "proposicoesAutores",
+    "votacoes",
+    "votacoesVotos",
+    "votacoesOrientacoes",
+)
 PRIMEIRO_ANO = 1934
 TAMANHO_MAXIMO = 500 * 1024 * 1024
 PEDACO = 1024 * 1024
