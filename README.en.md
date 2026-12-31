@@ -13,6 +13,7 @@ What Brazil's Chamber of Deputies proposes, votes and passes: a tested analytica
 - **Out of 100 bills written by deputies, 2.3 become law within six years.** For bills sent by the Executive, it is 42.
 - **Bills signed by three or more parties become law in 11% of cases;** with a single party, 1.7%. This is association, not cause.
 - **The PL party voted with the government 94% of the time in 2022 and 39% in 2023.** The PT party went the other way, from 29% to 97%.
+- **Two offices filed 939 of the 953 bills of 17 July 2026.** The peak of the year did not come from the whole Chamber.
 - **6 in every 100 bills from 2019 to 2023 repeat another bill's summary word for word.** That is why the model is split by year, not at random.
 
 ## How it works
@@ -21,7 +22,7 @@ What Brazil's Chamber of Deputies proposes, votes and passes: a tested analytica
 |---|---|---|
 | Ingestion | 48 files, 1.1 GB, downloaded only when they change (ETag and SHA-256) | [`verbete/adaptadores/arquivos.py`](verbete/adaptadores/arquivos.py) |
 | Transformation | 21 SQL models and 66 data tests with dbt and DuckDB, star schema | [`transformacao/`](transformacao) |
-| SQL analysis | window functions, cohorts, self-joins and grouping sets | [`analises/`](analises) |
+| SQL analysis | seven questions with window functions, cohorts, self-joins and grouping sets | [`analises/`](analises) |
 | Statistics | bootstrap intervals, survival with competing risks, PSI | [`verbete/dominio/`](verbete/dominio) |
 | Model | TF-IDF with one logistic regression per topic, 32 topics | [`verbete/aplicacao/`](verbete/aplicacao) |
 | API | classification with the reason, in an unprivileged container | [`verbete/interface/api.py`](verbete/interface/api.py) |
@@ -40,6 +41,7 @@ Trained on bills from 2019 to 2023, thresholds chosen on 2024, measured once on 
 - **It holds over time:** trained only on each year's past, it stays between 0.64 and 0.68 from 2022 to 2026. In 2021, with less training data, it was 0.58.
 - **Measured leakage:** the Chamber's own keywords would add 0.057. They are written by the same people who assign the topic and do not exist when a bill arrives, so they stay out.
 - **Knowing when not to answer:** answering only the 80% it is most sure about raises F1 to 0.712.
+- **It does not depend on batches:** without the 651 bills that arrived dozens at a time, the score is 0.680.
 - **Where it fails:** Constitutional Law (0.28) and Law and Justice (0.35). Two topics with fewer than 10 cases score zero.
 
 ## Running it
