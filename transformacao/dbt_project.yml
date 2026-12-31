@@ -1,0 +1,35 @@
+name: verbete
+version: "1.0.0"
+config-version: 2
+profile: verbete
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  # Pasta com os CSV da Câmara e o manifesto. A linha de comando troca nos testes.
+  bronze: "../dados/bronze"
+  # Só tipos que podem virar norma e recebem tema da indexação.
+  tipos: ["PL", "PLP", "PEC"]
+
+models:
+  verbete:
+    prata:
+      +materialized: table
+      +schema: prata
+    ouro:
+      +materialized: table
+      +schema: ouro
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  verbete:
+    +schema: referencia
+    +column_types:
+      id_situacao: integer

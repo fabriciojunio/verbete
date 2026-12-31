@@ -1,0 +1,10 @@
+verbete:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('VERBETE_BASE', '../dados/verbete.duckdb') }}"
+      threads: 2
+      settings:
+        memory_limit: "1500MB"
+        preserve_insertion_order: false
