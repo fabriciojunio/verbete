@@ -7,7 +7,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Adicionado
 - Carga dos arquivos anuais da Câmara, de 2019 a 2026, com ETag e SHA-256.
 - Base analítica em DuckDB com dbt: camadas prata, ouro e marts, 66 testes de dados.
-- Seis análises em SQL sobre a base.
+- Sete análises em SQL sobre a base.
 - Chance de virar lei com riscos concorrentes e monitoramento de deriva com PSI.
 - API de classificação, em contêiner sem privilégio, com teste de invasão próprio.
 - Painel com dez gráficos, tabela de cada um, tema escuro e versão de celular.
