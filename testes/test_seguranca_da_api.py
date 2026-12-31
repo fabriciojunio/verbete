@@ -67,8 +67,7 @@ def test_limite_de_pedidos_por_endereco(modelo):
 def test_trocar_o_x_forwarded_for_nao_escapa_do_limite(modelo):
     c = TestClient(criar_app(modelo, Configuracao(por_minuto=2)))
     codigos = [
-        c.get("/v1/temas", headers={"x-forwarded-for": f"10.0.0.{i}"}).status_code
-        for i in range(4)
+        c.get("/v1/temas", headers={"x-forwarded-for": f"10.0.0.{i}"}).status_code for i in range(4)
     ]
     assert codigos == [200, 200, 429, 429]
 

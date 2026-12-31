@@ -28,7 +28,9 @@ def test_treina_e_guarda_o_modelo(tmp_path, monkeypatch, registros, temas, capsy
     monkeypatch.setattr(cli.Base, "temas", lambda _: temas)
     monkeypatch.setattr(cli.Base, "corpus", lambda _, anos: registros)
     destino = tmp_path / "m"
-    assert cli.main(["treinar", "--teste", "2023", "--rodadas", "20", "--modelo", str(destino)]) == 0
+    assert (
+        cli.main(["treinar", "--teste", "2023", "--rodadas", "20", "--modelo", str(destino)]) == 0
+    )
     assert "F1" in capsys.readouterr().out
     assert (destino / "ficha.json").exists()
 

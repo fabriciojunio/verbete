@@ -170,9 +170,7 @@ class Bronze:
     def _conferir(origem: Origem, arquivo: Path, total: int, resposta) -> None:
         anunciado = resposta.headers.get("Content-Length")
         if anunciado is not None and int(anunciado) != total:
-            raise CargaRecusada(
-                f"{origem.nome}: anunciou {anunciado} bytes e vieram {total}"
-            )
+            raise CargaRecusada(f"{origem.nome}: anunciou {anunciado} bytes e vieram {total}")
         with arquivo.open("rb") as f:
             inicio = f.read(200).removeprefix(b"\xef\xbb\xbf")
         # Página de erro com código 200 é comum em portal público. O cabeçalho

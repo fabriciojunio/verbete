@@ -83,7 +83,9 @@ def comparar(d: Divisao, temas: list[str], rodadas: int = 1000) -> dict:
 
     previsoes = {
         "sempre_os_frequentes": SempreOsFrequentes().ajustar(x_treino, y_treino).prever(x_teste),
-        "por_palavra_chave": PorPalavraChave(temas=temas).ajustar(x_treino, y_treino).prever(x_teste),
+        "por_palavra_chave": PorPalavraChave(temas=temas)
+        .ajustar(x_treino, y_treino)
+        .prever(x_teste),
     }
     modelo, limiares = ajustar_com_limiar(d, temas)
     escores = modelo.escores(x_teste)
@@ -109,8 +111,6 @@ def comparar(d: Divisao, temas: list[str], rodadas: int = 1000) -> dict:
             for nome, p in previsoes.items()
         },
         "ganho_sobre_palavra_chave": _em_numeros(
-            diferenca_pareada(
-                y, previsoes["tfidf_linear"], previsoes["por_palavra_chave"], rodadas
-            )
+            diferenca_pareada(y, previsoes["tfidf_linear"], previsoes["por_palavra_chave"], rodadas)
         ),
     }

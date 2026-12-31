@@ -29,9 +29,12 @@ def _um(pasta, sql):
 def test_base_conta_o_que_a_amostra_tem(pasta):
     entrada = _um(pasta, "select count(*) from prata.prata_entrada")
     assert entrada == 750
-    assert entrada == _um(pasta, """
+    assert entrada == _um(
+        pasta,
+        """
         select (select count(*) from prata.prata_proposicoes)
-             + (select count(*) from prata.prata_rejeitadas)""")
+             + (select count(*) from prata.prata_rejeitadas)""",
+    )
 
 
 def test_soma_dos_votos_e_o_placar_oficial(pasta):
@@ -56,7 +59,10 @@ def test_a_amostra_publicada_nao_tem_nome_de_pessoa():
 def test_treina_e_responde_pela_api(pasta, monkeypatch):
     modelo = pasta / "modelo"
     base = ["--base", str(pasta / "b.duckdb")]
-    assert cli.main(["treinar", *base, "--teste", "2024", "--rodadas", "50", "--modelo", str(modelo)]) == 0
+    assert (
+        cli.main(["treinar", *base, "--teste", "2024", "--rodadas", "50", "--modelo", str(modelo)])
+        == 0
+    )
     ficha = json.loads((modelo / "ficha.json").read_text("utf-8"))
     # Com 250 proposições no treino o modelo é fraco; ele só precisa ganhar de
     # procurar a palavra, que não aprende nada.
@@ -64,7 +70,8 @@ def test_treina_e_responde_pela_api(pasta, monkeypatch):
 
     monkeypatch.setenv("VERBETE_MODELO", str(modelo))
     r = TestClient(app_do_ambiente()).post(
-        "/v1/classificar", json={"ementas": ["Institui o piso salarial dos profissionais de enfermagem"]}
+        "/v1/classificar",
+        json={"ementas": ["Institui o piso salarial dos profissionais de enfermagem"]},
     )
     assert r.status_code == 200
     assert r.json()["versao_do_modelo"].endswith("+2024")

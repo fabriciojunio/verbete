@@ -21,7 +21,9 @@ def cliente(modelo):
 
 
 def test_classifica_e_explica(cliente):
-    r = cliente.post("/v1/classificar", json={"ementas": ["hospital com vacina e leito para paciente"]})
+    r = cliente.post(
+        "/v1/classificar", json={"ementas": ["hospital com vacina e leito para paciente"]}
+    )
     assert r.status_code == 200
     corpo = r.json()
     assert corpo["versao_do_modelo"] == "9.9.9"

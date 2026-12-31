@@ -46,16 +46,28 @@ def base(tmp_path):
 @pytest.fixture
 def resultados(tmp_path):
     intervalo = {"micro_f1": {"valor": 0.6, "de": 0.5, "ate": 0.7}}
-    metrica = {"intervalo": intervalo, "por_rotulo": [
-        {"rotulo": "Saúde", "apoio": 3, "precisao": 1.0, "revocacao": 1.0, "f1": 1.0, "vp": 3},
-        {"rotulo": "Raro", "apoio": 0, "precisao": 0.0, "revocacao": 0.0, "f1": 0.0, "vp": 0},
-    ]}
+    metrica = {
+        "intervalo": intervalo,
+        "por_rotulo": [
+            {"rotulo": "Saúde", "apoio": 3, "precisao": 1.0, "revocacao": 1.0, "f1": 1.0, "vp": 3},
+            {"rotulo": "Raro", "apoio": 0, "precisao": 0.0, "revocacao": 0.0, "f1": 0.0, "vp": 0},
+        ],
+    }
     arquivo = tmp_path / "r.json"
-    arquivo.write_text(json.dumps({
-        "ano_de_teste": 2024, "divisao": {"teste": 3},
-        "metricas": dict.fromkeys(("sempre_os_frequentes", "por_palavra_chave", "tfidf_linear"), metrica),
-        "ano_a_ano": [], "curva_de_aprendizado": [],
-    }), "utf-8")
+    arquivo.write_text(
+        json.dumps(
+            {
+                "ano_de_teste": 2024,
+                "divisao": {"teste": 3},
+                "metricas": dict.fromkeys(
+                    ("sempre_os_frequentes", "por_palavra_chave", "tfidf_linear"), metrica
+                ),
+                "ano_a_ano": [],
+                "curva_de_aprendizado": [],
+            }
+        ),
+        "utf-8",
+    )
     return arquivo
 
 

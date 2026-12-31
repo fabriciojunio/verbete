@@ -31,13 +31,11 @@ def _registro(ementa: str, temas: list[str], keywords: str = "") -> dict:
     }
 
 
-# ------------------------------------------------------------- normalizacao
+# ------------------------------------------------------------- normalização
 
 
 def test_normalizar_tira_acento_e_pontuacao():
-    assert normalizar("Saúde, Educação e Meio-Ambiente!") == (
-        "saude educacao e meio ambiente"
-    )
+    assert normalizar("Saúde, Educação e Meio-Ambiente!") == ("saude educacao e meio ambiente")
 
 
 def test_normalizar_colapsa_espaco_e_aceita_vazio():
@@ -73,9 +71,7 @@ def test_ementa_detalhada_entra_por_padrao_e_pode_sair():
         "temas": [],
     }
     assert "detalhada" in montar_texto(r, usar_keywords=False)
-    assert "detalhada" not in montar_texto(
-        r, usar_keywords=False, usar_ementa_detalhada=False
-    )
+    assert "detalhada" not in montar_texto(r, usar_keywords=False, usar_ementa_detalhada=False)
 
 
 def test_campo_ausente_nao_quebra():
@@ -187,7 +183,14 @@ def test_tfidf_nao_aprende_relacao_que_nao_existe():
     """
     rng = np.random.default_rng(7)
     palavras = [
-        "alfa", "bravo", "charlie", "delta", "eco", "foxtrot", "golfo", "hotel",
+        "alfa",
+        "bravo",
+        "charlie",
+        "delta",
+        "eco",
+        "foxtrot",
+        "golfo",
+        "hotel",
     ]
     textos = [" ".join(rng.choice(palavras, 6)) for _ in range(300)]
     y = rng.random((300, 3)) < 0.3

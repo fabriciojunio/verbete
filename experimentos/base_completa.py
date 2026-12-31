@@ -112,10 +112,12 @@ def abstencao(r: dict) -> list[dict]:
     saida = []
     for cobertura in (1.0, 0.9, 0.8, 0.7, 0.5, 0.3):
         fica = folga >= np.quantile(folga, 1 - cobertura)
-        saida.append({
-            "cobertura": round(float(fica.mean()), 3),
-            "micro_f1": round(micro(r["y"][fica], p[fica])["f1"], 4),
-        })
+        saida.append(
+            {
+                "cobertura": round(float(fica.mean()), 3),
+                "micro_f1": round(micro(r["y"][fica], p[fica])["f1"], 4),
+            }
+        )
     return saida
 
 

@@ -143,9 +143,7 @@ def criar_app(modelo: ModeloPronto, configuracao: Configuracao | None = None) ->
 
     @app.post("/v1/classificar")
     def classificar(pedido: Pedido) -> Resposta:
-        return Resposta(
-            versao_do_modelo=versao, resultados=_classificar(modelo, pedido.ementas)
-        )
+        return Resposta(versao_do_modelo=versao, resultados=_classificar(modelo, pedido.ementas))
 
     return app
 

@@ -23,7 +23,71 @@ import numpy as np
 # Palavras que aparecem em quase toda ementa e não distinguem tema. A lista é
 # curta porque o TF-IDF já reduz o peso das outras.
 VAZIAS = frozenset(
-    ["a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "por", "para", "com", "sem", "sobre", "ao", "aos", "à", "às", "e", "ou", "que", "se", "como", "ser", "sao", "e'", "sua", "seu", "suas", "seus", "este", "esta", "estes", "estas", "esse", "essa", "isso", "aquele", "aquela", "pelo", "pela", "pelos", "pelas", "lei", "art", "artigo", "n", "numero", "dispoe", "dispõe", "altera", "acrescenta", "da", "da"]
+    [
+        "a",
+        "o",
+        "as",
+        "os",
+        "um",
+        "uma",
+        "uns",
+        "umas",
+        "de",
+        "do",
+        "da",
+        "dos",
+        "das",
+        "em",
+        "no",
+        "na",
+        "nos",
+        "nas",
+        "por",
+        "para",
+        "com",
+        "sem",
+        "sobre",
+        "ao",
+        "aos",
+        "à",
+        "às",
+        "e",
+        "ou",
+        "que",
+        "se",
+        "como",
+        "ser",
+        "sao",
+        "e'",
+        "sua",
+        "seu",
+        "suas",
+        "seus",
+        "este",
+        "esta",
+        "estes",
+        "estas",
+        "esse",
+        "essa",
+        "isso",
+        "aquele",
+        "aquela",
+        "pelo",
+        "pela",
+        "pelos",
+        "pelas",
+        "lei",
+        "art",
+        "artigo",
+        "n",
+        "numero",
+        "dispoe",
+        "dispõe",
+        "altera",
+        "acrescenta",
+        "da",
+        "da",
+    ]
 )
 
 
@@ -49,9 +113,7 @@ def normalizar(texto: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def montar_texto(
-    registro: dict, usar_keywords: bool, usar_ementa_detalhada: bool = True
-) -> str:
+def montar_texto(registro: dict, usar_keywords: bool, usar_ementa_detalhada: bool = True) -> str:
     """O texto que entra no modelo.
 
     `keywords` só entra a pedido, porque é vazamento: quem escreve essas palavras
@@ -65,9 +127,7 @@ def montar_texto(
     return normalizar(" ".join(partes))
 
 
-def matriz_de_rotulos(
-    registros: list[dict], temas: list[str]
-) -> np.ndarray:
+def matriz_de_rotulos(registros: list[dict], temas: list[str]) -> np.ndarray:
     indice = {t: j for j, t in enumerate(temas)}
     y = np.zeros((len(registros), len(temas)), dtype=bool)
     for i, r in enumerate(registros):
@@ -116,9 +176,7 @@ class PorPalavraChave:
     def ajustar(self, textos: list[str], y: np.ndarray) -> PorPalavraChave:
         self.termos = []
         for t in self.temas:
-            palavras = [
-                p for p in normalizar(t).split() if p not in VAZIAS and len(p) > 3
-            ]
+            palavras = [p for p in normalizar(t).split() if p not in VAZIAS and len(p) > 3]
             self.termos.append(palavras)
         return self
 
@@ -199,9 +257,7 @@ class TfidfLinear:
                 s[:, j] = m.predict_proba(x)[:, 1]
         return s
 
-    def prever(
-        self, textos: list[str], limiares: np.ndarray | float = 0.5
-    ) -> np.ndarray:
+    def prever(self, textos: list[str], limiares: np.ndarray | float = 0.5) -> np.ndarray:
         return self.escores(textos) >= limiares
 
     def termos_que_pesam(self, rotulo: int, quantos: int = 12) -> dict:
@@ -217,11 +273,7 @@ class TfidfLinear:
         ordem = np.argsort(coef)
         return {
             "a_favor": [
-                {"termo": str(nomes[i]), "peso": float(coef[i])}
-                for i in ordem[::-1][:quantos]
+                {"termo": str(nomes[i]), "peso": float(coef[i])} for i in ordem[::-1][:quantos]
             ],
-            "contra": [
-                {"termo": str(nomes[i]), "peso": float(coef[i])}
-                for i in ordem[:quantos]
-            ],
+            "contra": [{"termo": str(nomes[i]), "peso": float(coef[i])} for i in ordem[:quantos]],
         }

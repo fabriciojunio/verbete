@@ -149,9 +149,7 @@ def test_avaliar_reune_tudo_e_calcula_a_distancia():
     p = np.zeros_like(y)
     p[:98, 0] = True
     d = avaliar(y, p, nomes=["comum", "raro"])
-    assert d["distancia_micro_macro"] == pytest.approx(
-        d["micro_f1"] - d["macro_f1"]
-    )
+    assert d["distancia_micro_macro"] == pytest.approx(d["micro_f1"] - d["macro_f1"])
     assert d["distancia_micro_macro"] > 0.4
     assert len(d["por_rotulo"]) == 2
 
@@ -171,8 +169,8 @@ def test_limiar_por_rotulo_difere_entre_rotulos_de_frequencia_diferente():
     rng = np.random.default_rng(4)
     n = 600
     y = np.zeros((n, 2), dtype=bool)
-    y[: n // 2, 0] = True      # tema comum
-    y[: n // 50, 1] = True     # tema raro
+    y[: n // 2, 0] = True  # tema comum
+    y[: n // 50, 1] = True  # tema raro
     s = np.zeros((n, 2))
     s[:, 0] = np.where(y[:, 0], rng.uniform(0.5, 0.9, n), rng.uniform(0.1, 0.5, n))
     s[:, 1] = np.where(y[:, 1], rng.uniform(0.2, 0.4, n), rng.uniform(0.0, 0.2, n))

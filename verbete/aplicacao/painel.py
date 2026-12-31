@@ -22,9 +22,7 @@ MARCOS = tuple(range(0, 2191, 30))
 
 def _linhas(tabela) -> list[dict]:
     """Registros prontos para JSON: sem NaN, que não existe no formato."""
-    return [
-        {k: _valor(v) for k, v in linha.items()} for linha in tabela.to_dict("records")
-    ]
+    return [{k: _valor(v) for k, v in linha.items()} for linha in tabela.to_dict("records")]
 
 
 def _valor(v):
@@ -63,14 +61,13 @@ def volume_mensal(base: Base) -> dict:
     return {
         "meses": meses,
         "total": [int(por_mes.get(m, 0)) for m in meses],
-        "temas": {
-            tema: [int(x) for x in g["proposicoes"]] for tema, g in t.groupby("tema")
-        },
+        "temas": {tema: [int(x) for x in g["proposicoes"]] for tema, g in t.groupby("tema")},
     }
 
 
 def temas_por_ano(base: Base) -> list[dict]:
-    return _linhas(base.consultar("""
+    return _linhas(
+        base.consultar("""
         with contagem as (
             select d.tema, f.ano, count(*) as n
             from ouro.ponte_proposicao_tema
@@ -81,7 +78,8 @@ def temas_por_ano(base: Base) -> list[dict]:
         select *, n / sum(n) over (partition by ano)::double as parte
         from contagem
         order by tema, ano
-    """))
+    """)
+    )
 
 
 def chance_de_virar_lei(base: Base) -> dict:
@@ -105,14 +103,18 @@ def chance_de_virar_lei(base: Base) -> dict:
 
 def deriva_dos_temas(base: Base) -> list[dict]:
     """Distância da distribuição de temas de cada ano para a de 2019 a 2023."""
-    t = base.consultar("""
+    t = (
+        base.consultar("""
         select d.tema, f.ano, count(*) as n
         from ouro.ponte_proposicao_tema
         join ouro.fato_proposicao as f using (id_proposicao)
         join ouro.dim_tema as d using (id_tema)
         where not d.volume_baixo
         group by all
-    """).pivot(index="tema", columns="ano", values="n").fillna(0)
+    """)
+        .pivot(index="tema", columns="ano", values="n")
+        .fillna(0)
+    )
     referencia = t[[a for a in t.columns if a <= 2023]].sum(axis=1)
     return [
         {"ano": int(a), "psi": round(i := psi(referencia, t[a]), 4), "faixa": faixa(i)}

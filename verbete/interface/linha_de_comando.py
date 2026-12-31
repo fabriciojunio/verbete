@@ -1,12 +1,12 @@
 """O projeto inteiro em sete comandos.
 
-    verbete carregar      baixa os arquivos da Câmara que mudaram
-    verbete transformar   monta a base e roda os testes de dados
-    verbete treinar       treina, mede e guarda o modelo
-    verbete monitorar     compara um ano com o que treinou o modelo
-    verbete painel        gera os números do painel
-    verbete classificar   indica os temas de uma ementa
-    verbete servir        sobe a API
+verbete carregar      baixa os arquivos da Câmara que mudaram
+verbete transformar   monta a base e roda os testes de dados
+verbete treinar       treina, mede e guarda o modelo
+verbete monitorar     compara um ano com o que treinou o modelo
+verbete painel        gera os números do painel
+verbete classificar   indica os temas de uma ementa
+verbete servir        sobe a API
 """
 
 from __future__ import annotations
@@ -58,9 +58,18 @@ def transformar(args) -> int:
     # Processo separado: dentro deste, o dbt deixaria a base aberta para escrita e
     # nenhuma leitura seguinte conseguiria abrir o arquivo.
     return subprocess.run(
-        [sys.executable, "-c", "from dbt.cli.main import cli; cli()", "build",
-         "--project-dir", str(projeto), "--profiles-dir", str(projeto),
-         "--vars", json.dumps({"bronze": args.bronze.resolve().as_posix()})],
+        [
+            sys.executable,
+            "-c",
+            "from dbt.cli.main import cli; cli()",
+            "build",
+            "--project-dir",
+            str(projeto),
+            "--profiles-dir",
+            str(projeto),
+            "--vars",
+            json.dumps({"bronze": args.bronze.resolve().as_posix()}),
+        ],
         env={**os.environ, "VERBETE_BASE": str(args.base.resolve())},
         check=False,
     ).returncode
@@ -73,7 +82,9 @@ def treinar(args) -> int:
 
     base = Base(args.base)
     temas = base.temas()
-    d = Divisao.por_ano(base.corpus(range(PRIMEIRO_ANO, args.teste + 1)), args.teste - 1, args.teste)
+    d = Divisao.por_ano(
+        base.corpus(range(PRIMEIRO_ANO, args.teste + 1)), args.teste - 1, args.teste
+    )
     r = comparar(d, temas, args.rodadas)
     medida = r["metricas"]["tfidf_linear"]["intervalo"]
     ficha = {
@@ -85,7 +96,9 @@ def treinar(args) -> int:
     }
     salvar(ModeloPronto.de(r["modelo"], temas, r["limiares"], ficha), args.modelo)
     f1 = medida["micro_f1"]
-    print(f"F1 {f1['valor']:.3f} ({f1['de']:.3f} a {f1['ate']:.3f}) em {len(d.teste)} proposições de {args.teste}")
+    print(
+        f"F1 {f1['valor']:.3f} ({f1['de']:.3f} a {f1['ate']:.3f}) em {len(d.teste)} proposições de {args.teste}"
+    )
     print(f"modelo em {args.modelo}")
     return 0
 
@@ -132,8 +145,12 @@ def servir(args) -> int:
 
     os.environ.setdefault("VERBETE_MODELO", str(args.modelo))
     uvicorn.run(
-        "verbete.interface.api:app_do_ambiente", factory=True,
-        host=args.endereco, port=args.porta, server_header=False, access_log=False,
+        "verbete.interface.api:app_do_ambiente",
+        factory=True,
+        host=args.endereco,
+        port=args.porta,
+        server_header=False,
+        access_log=False,
         # Ligado, que é o padrão, o servidor troca o endereço do cliente pelo que
         # vier no X-Forwarded-For, e o limite de pedidos deixa de valer.
         proxy_headers=False,
@@ -142,7 +159,9 @@ def servir(args) -> int:
 
 
 def _argumentos() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="verbete", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="verbete", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     comandos = ap.add_subparsers(dest="comando", required=True)
 
     def novo(funcao, *opcoes):
@@ -154,18 +173,33 @@ def _argumentos() -> argparse.ArgumentParser:
     base = ("--base", {"type": Path, "default": ARQUIVO_DA_BASE})
     bronze = ("--bronze", {"type": Path, "default": BRONZE})
     modelo = ("--modelo", {"type": Path, "default": MODELO})
-    novo(carregar, bronze, ("--anos", {"type": _anos, "default": range(PRIMEIRO_ANO, date.today().year + 1)}))
+    novo(
+        carregar,
+        bronze,
+        ("--anos", {"type": _anos, "default": range(PRIMEIRO_ANO, date.today().year + 1)}),
+    )
     novo(transformar, base, bronze)
-    novo(treinar, base, modelo,
-         ("--teste", {"type": int, "default": date.today().year - 1}),
-         ("--rodadas", {"type": int, "default": 1000}))
+    novo(
+        treinar,
+        base,
+        modelo,
+        ("--teste", {"type": int, "default": date.today().year - 1}),
+        ("--rodadas", {"type": int, "default": 1000}),
+    )
     novo(monitorar, base, modelo, ("--ano", {"type": int, "default": date.today().year}))
-    novo(painel, base,
-         ("--resultados", {"type": Path, "default": Path("resultados/base_completa.json")}),
-         ("--saida", {"type": Path, "default": Path("painel/dados.json")}))
+    novo(
+        painel,
+        base,
+        ("--resultados", {"type": Path, "default": Path("resultados/base_completa.json")}),
+        ("--saida", {"type": Path, "default": Path("painel/dados.json")}),
+    )
     novo(classificar, modelo, ("ementa", {}))
-    novo(servir, modelo,
-         ("--endereco", {"default": "127.0.0.1"}), ("--porta", {"type": int, "default": 8000}))
+    novo(
+        servir,
+        modelo,
+        ("--endereco", {"default": "127.0.0.1"}),
+        ("--porta", {"type": int, "default": 8000}),
+    )
     return ap
 
 

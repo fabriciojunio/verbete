@@ -63,8 +63,12 @@ def test_recusa_pasta_vazia_e_ficha_ilegivel(tmp_path):
 def test_recusa_pesos_de_tamanho_errado(pronto):
     with pytest.raises(ModeloInvalido, match="limiares"):
         ModeloPronto(
-            pronto.temas, pronto.vocabulario, pronto.idf, pronto.coeficientes,
-            pronto.interceptos, pronto.limiares[:-1],
+            pronto.temas,
+            pronto.vocabulario,
+            pronto.idf,
+            pronto.coeficientes,
+            pronto.interceptos,
+            pronto.limiares[:-1],
         )
 
 

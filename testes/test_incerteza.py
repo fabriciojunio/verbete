@@ -42,9 +42,7 @@ def test_cobertura_do_intervalo_de_95():
     acertos = 0
     for s in range(200):
         i = rng.integers(0, len(y), 300)
-        acertos += intervalo_do_f1(y[i], p[i], rodadas=200, semente=s)[
-            "micro_f1"
-        ].contem(verdade)
+        acertos += intervalo_do_f1(y[i], p[i], rodadas=200, semente=s)["micro_f1"].contem(verdade)
     assert 0.90 <= acertos / 200 <= 0.99
 
 

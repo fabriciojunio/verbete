@@ -51,5 +51,7 @@ def test_recusa_entrada_invalida(base, atual):
 
 
 def test_fora_do_vocabulario():
-    assert fora_do_vocabulario(["saude publica drones"], {"saude", "publica"}) == pytest.approx(1 / 3)
+    assert fora_do_vocabulario(["saude publica drones"], {"saude", "publica"}) == pytest.approx(
+        1 / 3
+    )
     assert fora_do_vocabulario(["", "a de"], {"saude"}) == 0

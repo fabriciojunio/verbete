@@ -72,7 +72,9 @@ class ModeloPronto:
         for j, m in enumerate(modelo.modelos):
             if m is not None:
                 coef[j], base[j] = m.coef_[0], m.intercept_[0]
-        return cls(temas, vocabulario, modelo.vetorizador.idf_, coef, base, np.asarray(limiares), ficha)
+        return cls(
+            temas, vocabulario, modelo.vetorizador.idf_, coef, base, np.asarray(limiares), ficha
+        )
 
     def _matriz(self, textos: list[str]):
         return self._vetorizador.transform(textos)

@@ -39,9 +39,7 @@ def test_modelo_ganha_das_linhas_de_base(registros, temas):
 def test_limiar_nao_olha_o_teste(registros, temas):
     """Trocar os rótulos do teste não pode mudar nada do que foi treinado."""
     a = comparar(Divisao.por_ano(registros, 2022, 2023), temas, rodadas=10)
-    trocados = [
-        {**r, "temas": [temas[0]]} if r["ano"] == 2023 else r for r in registros
-    ]
+    trocados = [{**r, "temas": [temas[0]]} if r["ano"] == 2023 else r for r in registros]
     b = comparar(Divisao.por_ano(trocados, 2022, 2023), temas, rodadas=10)
     assert np.array_equal(a["limiares"], b["limiares"])
     assert np.array_equal(a["escores"], b["escores"])

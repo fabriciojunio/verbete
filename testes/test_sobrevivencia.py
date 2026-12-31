@@ -64,7 +64,8 @@ def test_log_rank_separa_grupos_diferentes():
 def test_log_rank_acusa_diferenca_falsa_em_cerca_de_5_por_cento():
     rng = np.random.default_rng(9)
     falsos = sum(
-        log_rank(rng.exponential(10, 80), np.ones(80), rng.exponential(10, 80), np.ones(80))[1] < 0.05
+        log_rank(rng.exponential(10, 80), np.ones(80), rng.exponential(10, 80), np.ones(80))[1]
+        < 0.05
         for _ in range(400)
     )
     assert 0.02 <= falsos / 400 <= 0.09

@@ -32,11 +32,7 @@ def precisao_revocacao_f1(y: np.ndarray, p: np.ndarray) -> dict:
     vp, fp, fn = contagens(y, p)
     precisao = vp / (vp + fp) if vp + fp else 0.0
     revocacao = vp / (vp + fn) if vp + fn else 0.0
-    f1 = (
-        2 * precisao * revocacao / (precisao + revocacao)
-        if precisao + revocacao
-        else 0.0
-    )
+    f1 = 2 * precisao * revocacao / (precisao + revocacao) if precisao + revocacao else 0.0
     return {
         "precisao": precisao,
         "revocacao": revocacao,
@@ -76,9 +72,7 @@ def macro(y: np.ndarray, p: np.ndarray) -> dict:
     }
 
 
-def por_rotulo(
-    y: np.ndarray, p: np.ndarray, nomes: list[str]
-) -> list[dict]:
+def por_rotulo(y: np.ndarray, p: np.ndarray, nomes: list[str]) -> list[dict]:
     y = np.asarray(y)
     p = np.asarray(p)
     saida = []
