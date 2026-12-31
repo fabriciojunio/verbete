@@ -61,3 +61,23 @@ def test_carga_acusa_arquivo_alterado(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(cli.Bronze, "alterados", lambda self: ["proposicoes-2024.csv"])
     assert cli.main(["carregar", "--bronze", str(tmp_path), "--anos", "2024"]) == 1
     assert "proposicoes-2024.csv" in capsys.readouterr().err
+
+
+def test_servidor_nao_confia_no_endereco_informado_pelo_cliente(monkeypatch):
+    import uvicorn
+
+    visto = {}
+    monkeypatch.setattr(uvicorn, "run", lambda app, **k: visto.update(app=app, **k))
+    assert cli.main(["servir", "--porta", "9000"]) == 0
+    assert visto["proxy_headers"] is False
+    assert visto["server_header"] is False
+    assert visto["host"] == "127.0.0.1"
+
+
+def test_imagem_usa_as_mesmas_protecoes_do_comando():
+    from pathlib import Path
+
+    texto = (Path(__file__).parents[1] / "Dockerfile").read_text("utf-8")
+    assert "--no-proxy-headers" in texto
+    assert "--no-server-header" in texto
+    assert "USER 10001" in texto

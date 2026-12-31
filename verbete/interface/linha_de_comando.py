@@ -120,6 +120,9 @@ def servir(args) -> int:
     uvicorn.run(
         "verbete.interface.api:app_do_ambiente", factory=True,
         host=args.endereco, port=args.porta, server_header=False, access_log=False,
+        # Ligado, que é o padrão, o servidor troca o endereço do cliente pelo que
+        # vier no X-Forwarded-For, e o limite de pedidos deixa de valer.
+        proxy_headers=False,
     )
     return 0
 
