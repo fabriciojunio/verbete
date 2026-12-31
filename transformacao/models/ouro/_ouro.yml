@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fato_proposicao
+    description: Fato do modelo estrela. Uma linha por proposição apresentada no próprio ano.
+    columns:
+      - name: id_proposicao
+        data_tests: [unique, not_null]
+      - name: id_tempo
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_tempo'), field: id_tempo}}
+      - name: id_situacao
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_situacao'), field: id_situacao}}
+      - name: dias_observados
+        description: Dias até o último andamento. Só é duração completa quando a situação está encerrada.
+
+  - name: dim_tempo
+    description: Calendário diário com trimestre, legislatura e recesso.
+    columns:
+      - name: id_tempo
+        data_tests: [unique, not_null]
+      - name: data
+        data_tests: [unique]
+
+  - name: dim_tema
+    description: Os 32 temas oficiais e o volume de cada um.
+    columns:
+      - name: id_tema
+        data_tests: [unique, not_null]
+      - name: tema
+        data_tests: [unique, not_null]
+
+  - name: dim_situacao
+    description: Situação da Câmara e o desfecho em que ela foi agrupada.
+    columns:
+      - name: id_situacao
+        data_tests: [unique, not_null]
+      - name: desfecho
+        data_tests: [not_null]
+
+  - name: dim_autoria
+    description: Tipo de autor, partido, estado e região.
+    columns:
+      - name: id_autoria
+        data_tests: [unique, not_null]
+
+  - name: ponte_proposicao_tema
+    description: Liga proposição e tema. A soma do peso por proposição é 1.
+    columns:
+      - name: id_proposicao
+        data_tests:
+          - relationships: {arguments: {to: ref('fato_proposicao'), field: id_proposicao}}
+      - name: id_tema
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_tema'), field: id_tema}}
+
+  - name: ponte_proposicao_autoria
+    description: Liga proposição e autoria. A soma do peso por proposição é 1.
+    columns:
+      - name: id_proposicao
+        data_tests:
+          - relationships: {arguments: {to: ref('fato_proposicao'), field: id_proposicao}}
+      - name: id_autoria
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_autoria'), field: id_autoria}}
