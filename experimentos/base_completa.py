@@ -1,4 +1,4 @@
-"""Treina na base inteira e mede cinco perguntas.
+"""Treina na base inteira e mede seis perguntas.
 
     ano a ano        o modelo de cada ano, treinado só com o passado dele, se
                      mantém? Um único ano de teste pode ter sido sorte
@@ -9,6 +9,8 @@
                      Elas são escritas por quem define o tema, então esse ganho
                      é vazamento e não vale em produção
 
+    lotes            tirando do teste os dias em que um gabinete apresentou
+                     dezenas de propostas de uma vez, a nota muda?
     abstenção        respondendo só os casos em que o modelo está mais seguro,
                      quanto o F1 sobe?
 
@@ -101,6 +103,18 @@ def curva_de_aprendizado(d: Divisao, temas, rodadas) -> list[dict]:
     return saida
 
 
+def sem_lotes(r: dict, teste: list[dict], em_lote: set[int], rodadas: int) -> dict:
+    """A nota do mesmo modelo sem as propostas apresentadas em lote."""
+    fica = np.array([p["id"] not in em_lote for p in teste])
+    p = r["previsoes"]["tfidf_linear"]
+    return {
+        "fora": int((~fica).sum()),
+        "restam": int(fica.sum()),
+        **_numeros(intervalo_do_f1(r["y"][fica], p[fica], rodadas)),
+        "so_lotes_micro_f1": round(micro(r["y"][~fica], p[~fica])["f1"], 4),
+    }
+
+
 def abstencao(r: dict) -> list[dict]:
     """Segurança é a folga do melhor tema sobre o limiar dele, e não o escore puro.
 
@@ -154,6 +168,10 @@ def main() -> int:
     )
     print(f"  {vazamento}")
 
+    print("== sem lotes ==")
+    lotes = sem_lotes(r, d.teste, base.ids_em_lote(), args.rodadas)
+    print(f"  {lotes}")
+
     args.saida.write_text(
         json.dumps(
             {
@@ -165,6 +183,7 @@ def main() -> int:
                 "amostra_antiga": antiga,
                 "curva_de_aprendizado": curva,
                 "vazamento_da_indexacao": vazamento,
+                "sem_lotes": lotes,
                 "abstencao": abstencao(r),
             },
             ensure_ascii=False,
