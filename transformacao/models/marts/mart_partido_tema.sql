@@ -29,4 +29,6 @@ select
 from participacao as p
 join {{ ref('dim_tema') }} as d using (id_tema)
 -- Com menos de 200 projetos, um único autor muda o índice do partido inteiro.
-where p.total_do_partido >= 200
+-- Com menos de 10 no tema, o índice mede acaso: um projeto de tema raro bastava
+-- para pôr "Ciências Exatas" no topo de cinco partidos.
+where p.total_do_partido >= 200 and p.proposicoes >= 10
