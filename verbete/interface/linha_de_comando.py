@@ -1,8 +1,9 @@
-"""O projeto inteiro em seis comandos.
+"""O projeto inteiro em sete comandos.
 
     verbete carregar      baixa os arquivos da Câmara que mudaram
     verbete transformar   monta a base e roda os testes de dados
     verbete treinar       treina, mede e guarda o modelo
+    verbete monitorar     compara um ano com o que treinou o modelo
     verbete painel        gera os números do painel
     verbete classificar   indica os temas de uma ementa
     verbete servir        sobe a API
@@ -11,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import subprocess
@@ -88,6 +90,18 @@ def treinar(args) -> int:
     return 0
 
 
+def monitorar(args) -> int:
+    """Sai com código 2 no alerta, para a rotina agendada poder avisar."""
+    from verbete.adaptadores.modelo_em_disco import carregar as abrir
+    from verbete.aplicacao.monitoramento import comparar_periodos, precisa_de_atencao
+
+    modelo, base = abrir(args.modelo), Base(args.base)
+    teste = modelo.ficha["divisao"]["ano_de_teste"]
+    relatorio = comparar_periodos(modelo, base.corpus([teste - 1]), base.corpus([args.ano]))
+    print(json.dumps(relatorio, ensure_ascii=False, indent=2))
+    return 2 if precisa_de_atencao(relatorio) else 0
+
+
 def painel(args) -> int:
     from verbete.aplicacao.painel import gravar, montar
 
@@ -145,6 +159,7 @@ def _argumentos() -> argparse.ArgumentParser:
     novo(treinar, base, modelo,
          ("--teste", {"type": int, "default": date.today().year - 1}),
          ("--rodadas", {"type": int, "default": 1000}))
+    novo(monitorar, base, modelo, ("--ano", {"type": int, "default": date.today().year}))
     novo(painel, base,
          ("--resultados", {"type": Path, "default": Path("resultados/base_completa.json")}),
          ("--saida", {"type": Path, "default": Path("painel/dados.json")}))
@@ -155,6 +170,10 @@ def _argumentos() -> argparse.ArgumentParser:
 
 
 def main(argumentos: list[str] | None = None) -> int:
+    for saida in (sys.stdout, sys.stderr):
+        # O terminal do Windows ainda usa outra codificação e quebra o acento.
+        if isinstance(saida, io.TextIOWrapper):
+            saida.reconfigure(encoding="utf-8")
     args = _argumentos().parse_args(argumentos)
     try:
         return args.funcao(args)
