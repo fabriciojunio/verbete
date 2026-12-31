@@ -1,9 +1,9 @@
-"""Testes das metricas multirrotulo, contra respostas conhecidas.
+"""Testes das métricas multirrótulo, contra respostas conhecidas.
 
-O caso que mais importa aqui e o do modelo que nao prevê nada. Com 32 temas e
-pouco mais de um tema por proposicao, ele acerta a esmagadora maioria das
-celulas, e qualquer metrica que nao distinga isso de um modelo bom torna o
-projeto inutil sem dar erro.
+O caso que mais importa aqui é o do modelo que não prevê nada. Com 32 temas e
+pouco mais de um tema por proposição, ele acerta a esmagadora maioria das
+células, e qualquer métrica que não distinga isso de um modelo bom torna o
+projeto inútil sem dar erro.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ from verbete.dominio.avaliacao import (
     acerto_exato,
     ao_menos_um_certo,
     avaliar,
-    curva_de_abstencao,
     macro,
     melhor_limiar_por_rotulo,
     micro,
@@ -36,7 +35,7 @@ def test_f1_perfeito():
 def test_f1_tem_valor_fechado():
     """2 verdadeiros positivos, 1 falso positivo, 1 falso negativo.
 
-    Precisao 2/3, revocacao 2/3, F1 2/3.
+    Precisão 2/3, revocação 2/3, F1 2/3.
     """
     y = np.array([1, 1, 0, 1])
     p = np.array([1, 1, 1, 0])
@@ -49,13 +48,13 @@ def test_f1_tem_valor_fechado():
 def test_modelo_que_nao_preve_nada_tem_f1_zero():
     """O caso que o projeto mais precisa distinguir.
 
-    Ele acerta quase toda celula da matriz, e acuracia por celula o premiaria.
-    F1 o reprova, que e o comportamento certo.
+    Ele acerta quase toda célula da matriz, e acurácia por célula o premiaria.
+    F1 o reprova, que é o comportamento certo.
     """
     y = np.zeros((100, 32), dtype=bool)
     y[np.arange(100), np.random.default_rng(0).integers(0, 32, 100)] = True
     p = np.zeros_like(y)
-    assert (y == p).mean() > 0.95, "a acuracia por celula premiaria este modelo"
+    assert (y == p).mean() > 0.95, "a acurácia por célula premiaria este modelo"
     assert micro(y, p)["f1"] == 0.0
     assert macro(y, p)["f1"] == 0.0
 
@@ -79,7 +78,7 @@ def test_macro_e_micro_coincidem_com_rotulos_equilibrados():
 
 
 def test_macro_cai_quando_o_rotulo_raro_e_ignorado():
-    """O resultado que a distancia entre micro e macro mede.
+    """O resultado que a distância entre micro e macro mede.
 
     Um tema com 98 casos e outro com 2. O modelo acerta o comum e ignora o raro:
     o micro-F1 continua alto e o macro cai pela metade.
@@ -94,9 +93,9 @@ def test_macro_cai_quando_o_rotulo_raro_e_ignorado():
 
 
 def test_macro_ignora_rotulo_sem_nenhum_caso():
-    """F1 de um rotulo que nao aparece e indefinido, nao zero.
+    """F1 de um rótulo que não aparece é indefinido, não zero.
 
-    Conta-lo como zero puniria o modelo por um rotulo que ele nao teve chance de
+    Contá-lo como zero puniria o modelo por um rótulo que ele não teve chance de
     acertar, e com 32 temas e um recorte pequeno isso acontece sempre.
     """
     y = np.zeros((10, 3), dtype=bool)
@@ -124,10 +123,9 @@ def test_ao_menos_um_certo_e_mais_brando_que_o_exato():
 
 
 def test_ao_menos_um_certo_ignora_linha_sem_previsao():
-    """Linha em que o modelo nao opinou nao conta como acerto nem como erro.
+    """Linha em que o modelo não opinou não conta como acerto nem como erro.
 
-    Contar como erro misturaria duas coisas: errar e nao responder. A curva de
-    abstencao existe justamente para separa-las.
+    Contar como erro misturaria duas coisas: errar e não responder.
     """
     y = np.array([[1, 0], [1, 0]], dtype=bool)
     p = np.array([[1, 0], [0, 0]], dtype=bool)
@@ -158,61 +156,7 @@ def test_avaliar_reune_tudo_e_calcula_a_distancia():
     assert len(d["por_rotulo"]) == 2
 
 
-# ----------------------------------------------------------- abstencao
-
-
-def test_abstencao_com_corte_zero_responde_tudo():
-    rng = np.random.default_rng(1)
-    y = rng.random((200, 5)) < 0.2
-    s = rng.random((200, 5))
-    linhas = curva_de_abstencao(y, s, limiar_de_decisao=0.5)
-    assert linhas[0]["corte_de_confianca"] == 0.0
-    assert linhas[0]["cobertura"] == pytest.approx(1.0)
-    assert linhas[0]["n_respondidos"] == 200
-
-
-def test_abstencao_reduz_cobertura_de_forma_monotona():
-    rng = np.random.default_rng(2)
-    y = rng.random((300, 6)) < 0.2
-    s = rng.random((300, 6))
-    linhas = curva_de_abstencao(y, s, limiar_de_decisao=0.5)
-    coberturas = [x["cobertura"] for x in linhas]
-    assert coberturas == sorted(coberturas, reverse=True)
-
-
-def test_abstencao_melhora_o_acerto_quando_o_escore_informa():
-    """O resultado que justifica a abstencao existir.
-
-    Aqui o escore e informativo: quando ele e alto, o rotulo esta certo. Calar
-    nos casos de escore baixo tem de aumentar o acerto entre os respondidos.
-    """
-    rng = np.random.default_rng(3)
-    n = 400
-    y = np.zeros((n, 3), dtype=bool)
-    s = np.zeros((n, 3))
-    for i in range(n):
-        j = rng.integers(0, 3)
-        y[i, j] = True
-        confiante = i < n // 2
-        s[i, j] = rng.uniform(0.8, 0.99) if confiante else rng.uniform(0.4, 0.6)
-        outros = [k for k in range(3) if k != j]
-        s[i, outros] = rng.uniform(0.0, 0.3, size=2) if confiante else rng.uniform(0.3, 0.55, size=2)
-    linhas = curva_de_abstencao(y, s, limiar_de_decisao=0.5)
-    sem_corte = linhas[0]["micro_f1"]
-    com_corte = [x for x in linhas if x["corte_de_confianca"] == 0.7][0]
-    assert com_corte["micro_f1"] > sem_corte
-    assert com_corte["cobertura"] < 1.0
-
-
-def test_abstencao_com_corte_alto_demais_nao_quebra():
-    y = np.zeros((10, 2), dtype=bool)
-    s = np.full((10, 2), 0.1)
-    linhas = curva_de_abstencao(y, s, 0.5, cortes_de_confianca=(0.9,))
-    assert linhas[0]["n_respondidos"] == 0
-    assert np.isnan(linhas[0]["micro_f1"])
-
-
-# ------------------------------------------------------- limiar por rotulo
+# ------------------------------------------------------- limiar por rótulo
 
 
 def test_limiar_por_rotulo_acha_o_corte_que_separa():
@@ -223,7 +167,7 @@ def test_limiar_por_rotulo_acha_o_corte_que_separa():
 
 
 def test_limiar_por_rotulo_difere_entre_rotulos_de_frequencia_diferente():
-    """E o motivo de existir: um corte so para 32 temas e simplicidade falsa."""
+    """E o motivo de existir: um corte só para 32 temas e simplicidade falsa."""
     rng = np.random.default_rng(4)
     n = 600
     y = np.zeros((n, 2), dtype=bool)
