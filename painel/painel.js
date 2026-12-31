@@ -33,7 +33,7 @@ function volume(d, tema) {
   ];
   const corpo = moldura($('g-volume'), {
     titulo: tema ? `${tema}: propostas por mês` : 'Propostas apresentadas por mês',
-    sub: 'Janeiro e julho caem por causa do recesso.',
+    sub: 'Janeiro para no recesso. Os picos de dezembro de 2025 e de julho de 2026 vêm, em boa parte, de lotes de dois gabinetes.',
     series,
     colunas: ['Mês', 'No mês', 'Média de 12 meses'],
     linhas: meses.map((m, i) => [mesPorExtenso(m), inteiro(valores[i]), media[i] === null ? null : decimal(media[i], 1)]),
