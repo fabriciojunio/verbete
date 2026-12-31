@@ -1263,24 +1263,24 @@
       "micro_f1": {
         "valor": 0.6275,
         "de": 0.6214,
-        "ate": 0.6337
+        "ate": 0.6336
       },
       "macro_f1": {
         "valor": 0.5347,
         "de": 0.5255,
-        "ate": 0.551
+        "ate": 0.5502
       }
     },
     "ganho_da_base_completa": {
       "micro_f1": {
-        "valor": 0.0097,
-        "de": 0.0032,
-        "ate": 0.0153
+        "valor": 0.0506,
+        "de": 0.0459,
+        "ate": 0.0549
       },
       "macro_f1": {
-        "valor": 0.0208,
-        "de": 0.0122,
-        "ate": 0.0299
+        "valor": 0.0573,
+        "de": 0.0492,
+        "ate": 0.0651
       }
     }
   },
@@ -1367,5 +1367,31 @@
       "de": 0.0517,
       "ate": 0.0703
     }
-  }
+  },
+  "abstencao": [
+    {
+      "cobertura": 1.0,
+      "micro_f1": 0.6781
+    },
+    {
+      "cobertura": 0.9,
+      "micro_f1": 0.7012
+    },
+    {
+      "cobertura": 0.8,
+      "micro_f1": 0.7118
+    },
+    {
+      "cobertura": 0.7,
+      "micro_f1": 0.7141
+    },
+    {
+      "cobertura": 0.5,
+      "micro_f1": 0.7284
+    },
+    {
+      "cobertura": 0.3,
+      "micro_f1": 0.7339
+    }
+  ]
 }
