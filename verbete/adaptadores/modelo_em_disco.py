@@ -78,8 +78,23 @@ class ModeloPronto:
         return self._vetorizador.transform(textos)
 
     def escores(self, textos: list[str]) -> np.ndarray:
-        z = self._matriz(textos) @ self.coeficientes.T + self.interceptos
+        return self._probabilidades(self._matriz(textos))
+
+    def _probabilidades(self, x) -> np.ndarray:
+        z = x @ self.coeficientes.T + self.interceptos
         return 1 / (1 + np.exp(-np.clip(z, -500, 500)))
+
+    def decidir(self, textos: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Escores e temas aceitos.
+
+        Texto sem nenhum termo do vocabulário não é aceito em tema nenhum. Nele
+        sobra só o intercepto, e com classes balanceadas o intercepto fica perto
+        de 0,45: acima do limiar de vários temas, sem ter lido uma palavra.
+        """
+        x = self._matriz(textos)
+        escores = self._probabilidades(x)
+        leu_algo = np.asarray(x.getnnz(axis=1) > 0)[:, None]
+        return escores, (escores >= self.limiares) & leu_algo
 
     def explicar(self, texto: str, tema: int, quantos: int = 5) -> list[dict]:
         """Termos do próprio texto que mais empurraram a favor do tema."""
