@@ -30,6 +30,7 @@ jobs:
           pip install --require-hashes -r requisitos/dev.txt
           pip install --no-deps -e .
       - run: ruff check .
+      - run: ruff format --check .
       - run: mypy
       # Inclui a base montada pelo dbt com a amostra real e o caminho até a API.
       - run: pytest testes --cov
