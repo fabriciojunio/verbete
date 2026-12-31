@@ -1,6 +1,16 @@
 version: 2
 
 models:
+  - name: prata_entrada
+    description: Visão com a tipagem e o motivo da rejeição. Não usar em análise.
+
+  - name: prata_rejeitadas
+    description: Proposições que não entraram na base, com o motivo.
+    columns:
+      - name: motivo_da_rejeicao
+        data_tests:
+          - accepted_values: {arguments: {values: ["id inválido", "data inválida", "sem ementa"]}}
+
   - name: prata_proposicoes
     description: PL, PLP e PEC desde 2019, uma linha por proposição, com tipo certo e texto limpo.
     columns:
