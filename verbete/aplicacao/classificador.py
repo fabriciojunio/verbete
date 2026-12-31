@@ -25,6 +25,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
@@ -173,7 +174,7 @@ class TfidfLinear:
     max_features: int = 60_000
     ngramas: tuple[int, int] = (1, 2)
     regularizacao: float = 1.0
-    vetorizador: object | None = field(default=None, init=False)
+    vetorizador: Any = field(default=None, init=False)
     modelos: list = field(default_factory=list, init=False)
     n_rotulos: int = field(default=0, init=False)
 

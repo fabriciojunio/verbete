@@ -71,11 +71,8 @@ def comparar(d: Divisao, temas: list[str], rodadas: int = 1000) -> dict:
     x_teste = textos(d.teste)
 
     previsoes = {
-        nome: m.ajustar(x_treino, y_treino).prever(x_teste)
-        for nome, m in {
-            "sempre_os_frequentes": SempreOsFrequentes(),
-            "por_palavra_chave": PorPalavraChave(temas=temas),
-        }.items()
+        "sempre_os_frequentes": SempreOsFrequentes().ajustar(x_treino, y_treino).prever(x_teste),
+        "por_palavra_chave": PorPalavraChave(temas=temas).ajustar(x_treino, y_treino).prever(x_teste),
     }
     modelo, limiares = ajustar_com_limiar(d, temas)
     escores = modelo.escores(x_teste)
