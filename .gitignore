@@ -12,11 +12,11 @@ resultados/*.npy
 
 # Arquivos brutos da Câmara, base analítica e saídas do dbt: tudo se refaz
 # com `verbete carregar` e `verbete transformar`.
-dados/
+/dados/
 transformacao/target/
 transformacao/logs/
 transformacao/dbt_packages/
 logs/
 .user.yml
 .coverage
-modelo/
+/modelo/
