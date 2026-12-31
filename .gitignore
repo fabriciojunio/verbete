@@ -18,3 +18,5 @@ transformacao/logs/
 transformacao/dbt_packages/
 logs/
 .user.yml
+.coverage
+modelo/

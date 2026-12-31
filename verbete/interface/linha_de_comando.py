@@ -11,7 +11,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -49,16 +51,17 @@ def carregar(args) -> int:
 
 
 def transformar(args) -> int:
-    from dbt.cli.main import dbtRunner
-
     projeto = Path(__file__).resolve().parents[2] / "transformacao"
-    os.environ["VERBETE_BASE"] = str(args.base.resolve())
     args.base.parent.mkdir(parents=True, exist_ok=True)
-    resultado = dbtRunner().invoke(
-        ["build", "--project-dir", str(projeto), "--profiles-dir", str(projeto),
-         "--vars", f"{{bronze: '{args.bronze.resolve().as_posix()}'}}"]
-    )
-    return 0 if resultado.success else 1
+    # Processo separado: dentro deste, o dbt deixaria a base aberta para escrita e
+    # nenhuma leitura seguinte conseguiria abrir o arquivo.
+    return subprocess.run(
+        [sys.executable, "-m", "dbt.cli.main", "build",
+         "--project-dir", str(projeto), "--profiles-dir", str(projeto),
+         "--vars", json.dumps({"bronze": args.bronze.resolve().as_posix()})],
+        env={**os.environ, "VERBETE_BASE": str(args.base.resolve())},
+        check=False,
+    ).returncode
 
 
 def treinar(args) -> int:
