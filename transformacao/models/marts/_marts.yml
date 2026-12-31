@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: mart_tema_mes
+    description: Volume mensal de cada tema, com média móvel, variação anual e posição.
+    columns:
+      - name: id_tema
+        data_tests: [not_null]
+      - name: posicao_no_mes
+        data_tests: [not_null]
+
+  - name: mart_coorte_desfecho
+    description: Parte dos projetos de cada ano que virou lei, em prazos já completos.
+    columns:
+      - name: taxa
+        data_tests: [not_null]
+
+  - name: mart_partido_tema
+    description: Temas em que cada partido se concentra acima da média da Câmara.
+    columns:
+      - name: indice_de_foco
+        data_tests: [not_null]
+
+  - name: mart_partido_votacao
+    description: Coesão interna e alinhamento ao governo por partido e ano.
+    columns:
+      - name: partido
+        data_tests: [not_null]
+      - name: coesao_media
+        data_tests: [not_null]
