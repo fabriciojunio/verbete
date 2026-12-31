@@ -31,5 +31,6 @@ models:
 seeds:
   verbete:
     +schema: referencia
-    +column_types:
-      id_situacao: integer
+    situacoes:
+      +column_types:
+        id_situacao: integer
