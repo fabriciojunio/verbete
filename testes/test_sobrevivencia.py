@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from verbete.dominio.sobrevivencia import kaplan_meier, log_rank
+from verbete.dominio.sobrevivencia import incidencia_acumulada, kaplan_meier, log_rank
 
 
 def test_exemplo_conferido_a_mao():
@@ -81,3 +81,35 @@ def test_recusa_entrada_invalida(dias, evento):
 def test_log_rank_sem_evento():
     with pytest.raises(ValueError, match="nenhum evento"):
         log_rank([1], [0], [2], [0])
+
+
+def test_incidencia_conferida_a_mao():
+    # Dia 1: vira lei (1/4). Dia 2: arquivado. Dia 3: vira lei, resta 1/2 em risco
+    # de 2 casos, então soma 1/2 * 1/2. Dia 4: aberto.
+    r = incidencia_acumulada([1, 2, 3, 4], [1, 1, 1, 0], [1, 0, 1, 0])
+    assert r.acumulada == pytest.approx([0.25, 0.25, 0.5])
+    assert r.em(0) == 0
+
+
+def test_incidencias_somadas_completam_a_sobrevivencia():
+    rng = np.random.default_rng(6)
+    dias, fim = rng.integers(1, 60, 500), rng.random(500) < 0.8
+    lei = fim & (rng.random(500) < 0.3)
+    a = incidencia_acumulada(dias, fim, lei)
+    b = incidencia_acumulada(dias, fim, fim & ~lei)
+    assert a.acumulada + b.acumulada + kaplan_meier(dias, fim).sobrevivencia == pytest.approx(1)
+
+
+def test_tratar_concorrente_como_aberto_infla_a_taxa():
+    rng = np.random.default_rng(8)
+    lei, outro = rng.exponential(100, 20_000), rng.exponential(50, 20_000)
+    dias, virou = np.minimum(lei, outro), lei < outro
+    certa = incidencia_acumulada(dias, np.ones(20_000), virou).em(1e9)
+    ingenua = 1 - kaplan_meier(dias, virou).em(300)
+    assert certa == pytest.approx(1 / 3, abs=0.02)
+    assert ingenua > 0.9
+
+
+def test_incidencia_recusa_fim_incoerente():
+    with pytest.raises(ValueError, match="entre os fins"):
+        incidencia_acumulada([1, 2], [0, 1], [1, 0])
