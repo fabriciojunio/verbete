@@ -59,6 +59,7 @@ Quase todo o ganho vem de recusar os 20% mais incertos. Depois disso, calar mais
 - **Divisão por ano.** Sorteio colocaria ementas repetidas nos dois lados: 6% delas têm uma cópia exata.
 - **Limiares em 2024, nota em 2025.** O teste não participou de nenhuma escolha.
 - **Intervalos por reamostragem**, com mil repetições. Comparação entre modelos é pareada, na mesma proposição.
+- **Prova sem lotes.** Alguns gabinetes apresentam dezenas de propostas parecidas no mesmo dia. Sem essas 651, o micro-F1 é 0,680; só nelas, 0,660.
 - **Duas regras simples ao lado**, para o número ter referência.
 
 ## Dados
