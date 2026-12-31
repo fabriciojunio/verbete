@@ -58,7 +58,7 @@ def transformar(args) -> int:
     # Processo separado: dentro deste, o dbt deixaria a base aberta para escrita e
     # nenhuma leitura seguinte conseguiria abrir o arquivo.
     return subprocess.run(
-        [sys.executable, "-m", "dbt.cli.main", "build",
+        [sys.executable, "-c", "from dbt.cli.main import cli; cli()", "build",
          "--project-dir", str(projeto), "--profiles-dir", str(projeto),
          "--vars", json.dumps({"bronze": args.bronze.resolve().as_posix()})],
         env={**os.environ, "VERBETE_BASE": str(args.base.resolve())},
