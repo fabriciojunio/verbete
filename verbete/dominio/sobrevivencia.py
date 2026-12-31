@@ -98,3 +98,37 @@ def log_rank(dias_a, evento_a, dias_b, evento_b) -> tuple[float, float]:
         return 0.0, 1.0
     z2 = float((oa.sum() - esperado.sum()) ** 2 / variancia.sum())
     return z2, float(chi2.sf(z2, 1))
+
+
+@dataclass(frozen=True)
+class Incidencia:
+    dias: np.ndarray
+    acumulada: np.ndarray
+
+    def em(self, dia: float) -> float:
+        i = np.searchsorted(self.dias, dia, side="right") - 1
+        return 0.0 if i < 0 else float(self.acumulada[i])
+
+
+def incidencia_acumulada(dias, fim, de_interesse) -> Incidencia:
+    """Chance de um fim específico quando outros fins o impedem (Aalen-Johansen).
+
+    Projeto arquivado não vira lei depois. Tratar o arquivado como "ainda em
+    aberto", que é o que um Kaplan-Meier só com "virou lei" faria, supõe que ele
+    teria a mesma chance dos que seguem, e infla a taxa. Aqui os outros fins
+    tiram o projeto do risco e entram na conta.
+
+    `fim` diz se houve algum fim; `de_interesse`, se foi o fim estudado.
+    """
+    dias, fim = _validar(dias, fim)
+    de_interesse = np.asarray(de_interesse, dtype=bool)
+    if de_interesse.shape != fim.shape or (de_interesse & ~fim).any():
+        raise ValueError("o fim estudado precisa estar entre os fins")
+    tempos, todos = np.unique(dias[fim], return_counts=True)
+    risco = len(dias) - np.searchsorted(np.sort(dias), tempos, side="left")
+    antes = np.concatenate([[1.0], np.cumprod(1 - todos / risco)[:-1]])
+    estudados = np.sort(dias[de_interesse])
+    d = np.searchsorted(estudados, tempos, side="right") - np.searchsorted(
+        estudados, tempos, side="left"
+    )
+    return Incidencia(tempos, np.cumsum(antes * d / risco))
