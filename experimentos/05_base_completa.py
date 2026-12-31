@@ -1,4 +1,4 @@
-"""Experimento 5: treina na base inteira e mede quatro perguntas.
+"""Experimento 5: treina na base inteira e mede cinco perguntas.
 
     ano a ano        o modelo de cada ano, treinado só com o passado dele, se
                      mantém? Um único ano de teste pode ter sido sorte
@@ -8,6 +8,9 @@
     indexação        quanto o F1 sobe quando as palavras-chave da Câmara entram.
                      Elas são escritas por quem define o tema, então esse ganho
                      é vazamento e não vale em produção
+
+    abstenção        respondendo só os casos em que o modelo está mais seguro,
+                     quanto o F1 sobe?
 
 Uso:
     python experimentos/05_base_completa.py
@@ -23,7 +26,14 @@ import numpy as np
 
 from verbete.adaptadores.base import Base
 from verbete.aplicacao.classificador import matriz_de_rotulos
-from verbete.aplicacao.treino import Divisao, ajustar_com_limiar, comparar, textos
+from verbete.aplicacao.treino import (
+    Divisao,
+    ajustar_com_limiar,
+    comparar,
+    primeiras_por_ano,
+    textos,
+)
+from verbete.dominio.avaliacao import micro
 from verbete.dominio.incerteza import diferenca_pareada, intervalo_do_f1
 
 ANOS = range(2019, 2027)
@@ -54,16 +64,18 @@ def ano_a_ano(corpus, temas, rodadas) -> list[dict]:
     return saida
 
 
-def amostra_antiga(corpus, temas, completo, rodadas) -> dict:
-    """Mesma divisão e mesmo teste; muda só o que entrou no treino."""
-    recorte, vistos = [], {}
-    for r in sorted(corpus, key=lambda r: (r["ano"], r["id"])):
-        if r["ano"] < TESTE:
-            vistos[r["ano"]] = vistos.get(r["ano"], 0) + 1
-            if vistos[r["ano"]] > POR_ANO_NA_AMOSTRA_ANTIGA:
-                continue
-        recorte.append(r)
-    d = Divisao.por_ano(recorte, TESTE - 1, TESTE)
+def amostra_antiga(completa: Divisao, temas, completo, rodadas) -> dict:
+    """Mesma divisão e mesmo teste; muda só o que entrou no treino.
+
+    O teste é o próprio objeto da divisão completa. Montar outro, com as mesmas
+    linhas em outra ordem, compararia a previsão de uma proposição com o rótulo
+    de outra, e o número sairia errado sem nenhum aviso.
+    """
+    d = Divisao(
+        primeiras_por_ano(completa.treino, POR_ANO_NA_AMOSTRA_ANTIGA),
+        primeiras_por_ano(completa.validacao, POR_ANO_NA_AMOSTRA_ANTIGA),
+        completa.teste,
+    )
     y = matriz_de_rotulos(d.teste, temas)
     antigo = _prever(d, temas)
     ultimo_dia = max(r["apresentada_em"] for r in d.validacao)
@@ -89,6 +101,24 @@ def curva_de_aprendizado(d: Divisao, temas, rodadas) -> list[dict]:
     return saida
 
 
+def abstencao(r: dict) -> list[dict]:
+    """Segurança é a folga do melhor tema sobre o limiar dele, e não o escore puro.
+
+    Cada tema tem o próprio limiar. Um escore de 0,6 é muita folga num tema com
+    limiar 0,3 e nenhuma num tema com limiar 0,6.
+    """
+    folga = (r["escores"] - r["limiares"]).max(axis=1)
+    p = r["previsoes"]["tfidf_linear"]
+    saida = []
+    for cobertura in (1.0, 0.9, 0.8, 0.7, 0.5, 0.3):
+        fica = folga >= np.quantile(folga, 1 - cobertura)
+        saida.append({
+            "cobertura": round(float(fica.mean()), 3),
+            "micro_f1": round(micro(r["y"][fica], p[fica])["f1"], 4),
+        })
+    return saida
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", type=Path, default=Path("dados/verbete.duckdb"))
@@ -108,7 +138,11 @@ def main() -> int:
     print("== ano a ano ==")
     anos = ano_a_ano(corpus, temas, args.rodadas)
     print("== amostra antiga ==")
-    antiga = amostra_antiga(corpus, temas, completo, args.rodadas)
+    antiga = amostra_antiga(d, temas, completo, args.rodadas)
+    ganho = antiga["ganho_da_base_completa"]["micro_f1"]["valor"]
+    direto = r["metricas"]["tfidf_linear"]["micro_f1"] - antiga["metricas"]["micro_f1"]["valor"]
+    if abs(ganho - direto) > 1e-3:
+        raise RuntimeError(f"ganho pareado {ganho} difere da subtração {direto}")
     print(f"  {antiga['ganho_da_base_completa']}")
     print("== curva de aprendizado ==")
     curva = curva_de_aprendizado(d, temas, args.rodadas)
@@ -129,6 +163,7 @@ def main() -> int:
                 "amostra_antiga": antiga,
                 "curva_de_aprendizado": curva,
                 "vazamento_da_indexacao": vazamento,
+                "abstencao": abstencao(r),
             },
             ensure_ascii=False,
             indent=2,

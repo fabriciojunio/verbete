@@ -47,6 +47,17 @@ class Divisao:
         return {n: len(getattr(self, n)) for n in ("treino", "validacao", "teste")}
 
 
+def primeiras_por_ano(registros: list[dict], quantas: int) -> list[dict]:
+    """As primeiras de cada ano pelo identificador, como a API as devolvia."""
+    vistos: dict[int, int] = {}
+    saida = []
+    for r in sorted(registros, key=lambda r: (r["ano"], r["id"])):
+        vistos[r["ano"]] = vistos.get(r["ano"], 0) + 1
+        if vistos[r["ano"]] <= quantas:
+            saida.append(r)
+    return saida
+
+
 def textos(registros: list[dict], com_indexacao: bool = False) -> list[str]:
     return [montar_texto(r, usar_keywords=com_indexacao) for r in registros]
 
